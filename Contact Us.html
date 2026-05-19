@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us - Nakips College</title>
+
+<style>
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef3f9;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #003366, #0055aa);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.card {
+    flex: 1;
+    min-width: 250px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+.f{
+  background-color: #003366;color: antiquewhite;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card i {
+    font-size: 30px;
+    color: #0055aa;
+}
+
+/* FORM */
+.form-box {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: yellow;
+    color: black;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* MAP */
+.map {
+    margin-top: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* FOOTER */
+footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+/* GO TOP BUTTON */
+.go-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+.go-top a {
+    background: yellow;
+    color: black;
+    padding: 12px 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+}
+.nav-btn{
+  background-color: yellow;
+  color:black:
+  border-radius:300px;
+  margin-left:700px;
+  width:100%;
+
+}
+a{
+    text-decoration:none;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<a id="top"></a>
+
+<header>
+    <h1>Contact kips College</h1>
+    <h2>We are here to help you succeed</h2>
+</header>
+
+<div class="container">
+
+<!-- CONTACT CARDS -->
+<div class="cards">
+    <div class="card">
+        <i>📍</i>
+        <h3>Address</h3>
+        <p>Main Campus Road, Pakistan</p>
+    </div>
+
+    <div class="card">
+        <i>📞</i>
+        <h3>Call Us</h3>
+        <p>+92 300 1234567</p>
+    </div>
+
+    <div class="card">
+        <i>📧</i>
+        <h3>Email</h3>
+        <p>info@kipscollege.com</p>
+    </div>
+</div>
+
+<!-- ABOUT TEXT -->
+ <div class="f">
+  <p>
+At kips College, we are committed to providing high-quality education and student support.
+If you have any questions about admissions, programs, or campus facilities, feel free to contact us.
+Our friendly staff is always ready to guide you.KIPS College main office is located at 5/6, D-1 Khayaban-e-Firdousi, Johar Town, Lahore, reachable via email at info@kips.edu.pk or phone at (042) 111 547 775. For admissions and general inquiries, contact the head office via WhatsApp at +92 345 0900376. 
+</p>
+</div>
+
+<!-- FORM -->
+<div class="form-box">
+<h2>Send Message</h2>
+
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<input type="text" placeholder="Subject">
+<textarea rows="5" placeholder="Write your message..." required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
+
+<!-- MAP -->
+<div class="map">
+<iframe 
+src="https://www.google.com/maps?q=Pakistan&output=embed" 
+width="100%" height="300" style="border:0;"></iframe>
+</div>
+
+</div>
+
+<!-- GO TOP BUTTON -->
+<div class="go-top">
+<a href="#top">⬆Go to top</a>
+</div>
+
+<footer>
+<p>© 2026 kips College | All Rights Reserved</p>
+</footer>
+<br>
+<a href="index.html" class="nav-btn"><i class="fas fa-home"></i> Home</a>
+
+
+</body>
+</html>

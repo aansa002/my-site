@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics Department | KIPS College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        /* KIPS Navy Blue Shade */
+        .bg-kips { background-color: #002e5b; }
+        .text-kips { color: #002e5b; }
+        .border-kips { border-color: #002e5b; }
+        
+        .math-bg-overlay {
+            background: linear-gradient(rgba(0, 46, 91, 0.95), rgba(0, 46, 91, 0.95)), 
+         url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+        }
+        .go-top-shadow {
+            box-shadow: 0 10px 30px rgba(0, 46, 91, 0.3);
+        }
+    </style>
+</head>
+<body id="top" class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Hero / Top Header -->
+    <header class="math-bg-overlay text-white py-20 px-6 border-b-4 border-yellow-500">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-yellow-500 font-bold tracking-[0.3em] uppercase mb-4 text-sm">Empowering Knowledge</h2>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">KIPS COLLEGE</h1>
+            <p class="text-2xl md:text-3xl font-light tracking-wide text-blue-100">Department of Mathematics</p>
+            
+            <div class="mt-12 inline-block bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20">
+                <p class="text-sm italic opacity-70 mb-2 underline">Fundamental Equation</p>
+                <div class="text-3xl font-serif">
+                    $$ \int e^x \sin(x) \, dx = \frac{e^x}{2} (\sin x - \cos x) + C $$
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="max-w-6xl mx-auto py-16 px-6">
+        
+        <!-- About KIPS Math -->
+        <div class="flex flex-col md:flex-row gap-12 items-center mb-24">
+            <div class="flex-1">
+                <h3 class="text-3xl font-bold text-kips mb-6 border-l-8 border-yellow-500 pl-4">About the Department</h3>
+                <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                    KIPS College ka Mathematics Department talba ko Entry Test (MDCAT/ECAT) aur Board Exams mein top positions hasil karne ke liye prepare karta hai. Hamara focus conceptual clarity aur fast problem-solving techniques par hai.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 font-semibold text-kips">
+                        <i class="fas fa-check-circle text-yellow-500"></i> Expert Entry Test Preparation
+                    </li>
+                    <li class="flex items-center gap-3 font-semibold text-kips">
+                        <i class="fas fa-check-circle text-yellow-500"></i> Advanced Mathematical Labs
+                    </li>
+                    <li class="flex items-center gap-3 font-semibold text-kips">
+                        <i class="fas fa-check-circle text-yellow-500"></i> Conceptual Learning Modules
+                    </li>
+                </ul>
+            </div>
+            <div class="flex-1 grid grid-cols-2 gap-4">
+                <div class="bg-kips p-8 rounded-2xl text-center text-white">
+                    <h4 class="text-4xl font-bold mb-2 text-yellow-400">1st</h4>
+                    <p class="text-xs uppercase tracking-widest">Position Holders</p>
+                </div>
+                <div class="bg-gray-200 p-8 rounded-2xl text-center text-kips">
+                    <h4 class="text-4xl font-bold mb-2">100%</h4>
+                    <p class="text-xs uppercase tracking-widest">Board Results</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Cards -->
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white border border-gray-200 p-8 rounded-3xl hover:shadow-2xl transition duration-300">
+                <h4 class="text-xl font-bold text-kips mb-4">Algebra & Functions</h4>
+                <p class="text-gray-500 text-sm mb-6">Foundational concepts for higher-level problem solving and calculus basics.</p>
+                <div class="h-1 w-12 bg-yellow-500"></div>
+            </div>
+            <div class="bg-white border border-gray-200 p-8 rounded-3xl hover:shadow-2xl transition duration-300">
+                <h4 class="text-xl font-bold text-kips mb-4">Trigonometry</h4>
+                <p class="text-gray-500 text-sm mb-6">Detailed study of angles and functions essential for Engineering entrance.</p>
+                <div class="h-1 w-12 bg-yellow-500"></div>
+            </div>
+            <div class="bg-white border border-gray-200 p-8 rounded-3xl hover:shadow-2xl transition duration-300">
+                <h4 class="text-xl font-bold text-kips mb-4">Coordinate Geometry</h4>
+                <p class="text-gray-500 text-sm mb-6">Analytical geometry focusing on planes, circles, and conic sections.</p>
+                <div class="h-1 w-12 bg-yellow-500"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-kips text-white pt-20 pb-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-2 tracking-tighter">KIPS COLLEGE</h2>
+            <p class="text-blue-300 text-sm mb-12">Building a Nation through Professional Education</p>
+            
+            <!-- HOME BUTTON (The Star of the Footer) -->
+            <div class="mb-12 border-t border-white/10 pt-12">
+                <a href="specialized deparment.html"
+                 class="inline-flex items-center
+                  gap-4 px-12 py-5 bg-white text-kips
+                   font-bold rounded-2xl hover:bg-yellow-500
+                    hover:text-white transition-all transform
+                     hover:-translate-y-1 shadow-xl">
+                    <i class="fas fa-university"></i>
+                    GO TO HOME PAGE
+                </a>
+            </div>
+
+            <p class="text-white/40 text-xs tracking-widest">© 2026 KIPS College | Special Mathematical Department</p>
+        </div>
+    </footer>
+
+    <!-- FIXED GO TO TOP BUTTON (Square/Modern Style) -->
+    <a href="#top" class="fixed bottom-8 right-8 flex items-center bg-white text-kips border-2 border-kips px-6 py-4 rounded-xl go-top-shadow hover:bg-kips hover:text-white transition-all duration-300 z-50 group">
+        <span class="font-black text-xs tracking-widest mr-4">GO TO TOP</span>
+        <div class="h-6 w-px bg-kips/20 group-hover:bg-white/20 mr-4"></div>
+        <i class="fas fa-arrow-up text-lg"></i>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prep & Results | KIPS College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kips-blue: #003366; 
+            --kips-light-blue: #0056b3;
+            --kips-dark: #0a192f;
+            --gold: #ffcc00;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+
+        body { background: #f4f7f9; color: #333; overflow-x: hidden; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--kips-blue);
+            padding: 0 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+
+        .logo { color: var(--gold); font-size: 24px; font-weight: 800; text-decoration: none; letter-spacing: 2px; }
+
+        .nav-links { display: flex; list-style: none; height: 100%; }
+
+        .nav-links > li { height: 100%; display: flex; align-items: center; padding: 0 15px; }
+
+        .nav-links > li > a { color: white; text-decoration: none; font-weight: 600; font-size: 15px; transition: 0.3s; }
+        .nav-links > li > a:hover { color: var(--gold); }
+
+        /* Mega Menu */
+        .has-mega { position: static; }
+        .mega-menu {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: var(--glass);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 40px 10%;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s all ease-in-out;
+            border-bottom: 5px solid var(--gold);
+        }
+        .has-mega:hover .mega-menu { opacity: 1; visibility: visible; }
+        .mega-col h4 { color: var(--kips-blue); margin-bottom: 15px; font-size: 18px; border-left: 4px solid var(--gold); padding-left: 10px; }
+        .mega-col ul { list-style: none; }
+        .mega-col ul li { margin-bottom: 10px; }
+        .mega-col ul li a { color: #444; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .mega-col ul li a:hover { color: var(--kips-blue); padding-left: 8px; font-weight: bold; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1541339907198-e08756ebafe1?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 15px; text-shadow: 2px 4px 10px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.4rem; color: var(--gold); font-weight: 500; }
+
+        /* --- STATS COUNTER --- */
+        .stats-bar {
+            background: var(--kips-blue);
+            color: white;
+            padding: 50px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .stat-item h2 { font-size: 2.5rem; color: var(--gold); }
+        .stat-item p { font-size: 1.1rem; opacity: 0.9; }
+
+        /* --- FEATURED LINKS --- */
+        .featured-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 0 10%;
+            margin-top: -60px;
+        }
+        .link-card {
+            background: white;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            text-decoration: none;
+            color: var(--kips-dark);
+            border-top: 5px solid var(--gold);
+        }
+        .link-card:hover { transform: translateY(-15px); background: var(--kips-blue); color: white; }
+        .link-card i { font-size: 50px; color: var(--kips-blue); margin-bottom: 20px; }
+        .link-card:hover i { color: var(--gold); }
+
+        /* --- ABOUT SECTION --- */
+        .about-section { padding: 100px 10%; display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h2 { color: var(--kips-blue); font-size: 36px; margin-bottom: 20px; }
+        .about-text p { line-height: 1.8; color: #555; margin-bottom: 20px; }
+        .about-img { flex: 1; min-width: 300px; border-radius: 20px; overflow: hidden; box-shadow: 20px 20px 0 var(--gold); }
+        .about-img img { width: 100%; display: block; }
+
+        /* --- WALL OF FAME --- */
+        .wall-of-fame { padding: 80px 10%; background: #fff; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 36px; color: var(--kips-blue); position: relative; padding-bottom: 15px; }
+        .section-header h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--gold); }
+
+        .topper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .topper-card { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .topper-card img { width: 100%; height: 400px; object-fit: cover; transition: 0.5s; }
+        .topper-card:hover img { transform: scale(1.1); }
+        .topper-info { position: absolute; bottom: 0; width: 100%; background: linear-gradient(transparent, rgba(0,51,102,0.95)); color: white; padding: 25px; text-align: center; }
+        .marks-badge { background: var(--gold); color: black; padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+
+        /* --- MODERN & ATTRACTIVE FOOTER --- */
+        .main-footer {
+            background-color: var(--kips-dark);
+            color: #ffffff;
+            padding: 80px 0 30px;
+            position: relative;
+            margin-top: 50px;
+            border-top: 5px solid var(--gold);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+        }
+
+        .footer-logo-section h2 {
+            color: var(--gold);
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .footer-logo-section p {
+            color: #adb5bd;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .social-links { display: flex; gap: 15px; }
+        .social-links a {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 10px; color: white; text-decoration: none;
+            transition: 0.4s; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .social-links a:hover {
+            background: var(--gold); color: var(--kips-dark);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .footer-heading {
+            color: #fff; font-size: 19px; font-weight: 600;
+            margin-bottom: 30px; position: relative;
+        }
+        .footer-heading::after {
+            content: ''; position: absolute; left: 0; bottom: -10px;
+            width: 40px; height: 3px; background: var(--gold);
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links li a {
+            color: #adb5bd; text-decoration: none;
+            transition: 0.3s; display: flex; align-items: center; font-size: 14px;
+        }
+        .footer-links li a i { font-size: 11px; margin-right: 12px; color: var(--gold); }
+        .footer-links li a:hover { color: var(--gold); transform: translateX(8px); }
+
+        .newsletter-form {
+            display: flex; margin-top: 20px; background: rgba(255,255,255,0.05);
+            padding: 5px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .newsletter-form input {
+            padding: 12px; border: none; background: transparent;
+            color: white; width: 100%; outline: none;
+        }
+        .newsletter-btn {
+            background: var(--gold); border: none; padding: 0 20px;
+            border-radius: 6px; cursor: pointer; color: #000; transition: 0.3s;
+        }
+        .newsletter-btn:hover { background: #fff; transform: scale(1.05); }
+
+        .footer-bottom {
+            margin-top: 60px; padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05); text-align: center;
+        }
+        .footer-bottom p { color: #6c757d; font-size: 14px; margin-bottom: 25px; }
+
+        .home-center-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--gold); color: #000; padding: 12px 30px;
+            border-radius: 50px; text-decoration: none; font-weight: 700;
+            text-transform: uppercase; font-size: 13px; transition: 0.4s;
+        }
+        .home-center-btn:hover { background: #fff; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* --- GO TO TOP STICKY BUTTON --- */
+        .scroll-top {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--gold); color: #000;
+            padding: 12px 20px; border-radius: 100px;
+            text-decoration: none; z-index: 1001;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 12px; text-transform: uppercase;
+            transition: 0.4s;
+        }
+        .scroll-top:hover { background: #fff;border-radius: 20px;
+             transform: translateY(-5px); }
+
+        @media (max-width: 992px) {
+            .footer-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .footer-heading::after { left: 50%; transform: translateX(-50%); }
+            .footer-links li a { justify-content: center; }
+            .social-links { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body id="top">
+
+    <a href="#top" class="scroll-top">
+        
+        <i class="fas fa-arrow-up">Go to top</i>
+    </a>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">KIPS COLLEGE</a>
+            <ul class="nav-links">
+                <li><a href="why choose us.html">Home</a></li>
+                <li class="has-mega">
+                    <a href="#">Academic Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="mega-menu">
+                        <div class="mega-col">
+                            <h4>Special Prep</h4>
+                            <ul>
+                                <li><a href="#"><i class="fas fa-stethoscope"></i> MDCAT Prep</a></li>
+                                <li><a href="#"><i class="fas fa-trophy"></i> Wall of Fame</a></li>
+                                <li><a href="#"><i class="fas fa-laptop"></i> LMS Guide</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Programs</h4>
+                            <ul>
+                                <li><a href="#">FSc Pre-Medical</a></li>
+                                <li><a href="#">FSc Pre-Engineering</a></li>
+                                <li><a href="#">ICS / I.Com</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Admissions</h4>
+                            <ul>
+                                <li><a href="#">Apply Online</a></li>
+                                <li><a href="#">Scholarships</a></li>
+                                <li><a href="#">Fee Structure</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <h4>Campus Life</h4>
+                            <ul>
+                                <li><a href="#">Hostel</a></li>
+                                <li><a href="#">Sports</a></li>
+                                <li><a href="#">Events</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">Top Results</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Igniting the Spark of Brilliance</h1>
+            <p>Pakistan's Leading Institution for Board & Entry Test Excellence</p>
+        </div>
+    </section>
+
+   <section class="featured-links">
+        <a href="mdcat-ecat.html" class="link-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Entry Test Prep</h3>
+            <p>MDCAT & ECAT Specialization</p>
+        </a>
+        <a href="wall-of-fame.html" class="link-card">
+            <i class="fas fa-award"></i>
+            <h3>Wall of Fame</h3>
+            <p>Our Position Holders</p>
+        </a>
+        <a href="testimonials.html" class="link-card">
+            <i class="fas fa-comments"></i>
+            <h3>Testimonials</h3>
+            <p>What Students Say</p>
+        </a>
+        <a href="lms-guide.html" class="link-card">
+            <i class="fas fa-desktop"></i>
+            <h3>LMS Guide</h3>
+            <p>How to use KIPS Portal</p>
+        </a>
+    </section>
+
+    <section class="about-section">
+        <div class="about-img">
+            <img src="pic1.jpg" alt="College Building">
+        </div>
+        <div class="about-text">
+            <h2>Why Choose KIPS College?</h2>
+            <p>KIPS College is not just an institution; it's a grooming ground for future leaders, doctors, and engineers. With a legacy of over three decades, we provide a synchronized model of Board and Entry Test preparation.</p>
+            <p>Our faculty consists of gold medalists and industry experts dedicated to transforming student potential into stellar performance.</p>
+            <ul style="list-style: none; color: #555;">
+                <li><i class="fas fa-check-circle" style="color: var(--kips-blue);"></i> Conceptual Learning Approach</li>
+                <li><i class="fas fa-check-circle" style="color: var(--kips-blue);"></i> State-of-the-Art Science Labs</li>
+                <li><i class="fas fa-check-circle" style="color: var(--kips-blue);"></i> Regular Parent-Teacher Counseling</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <h2>30+</h2>
+            <p>Years of Excellence</p>
+        </div>
+        <div class="stat-item">
+            <h2>500+</h2>
+            <p>Board Positions</p>
+        </div>
+        <div class="stat-item">
+            <h2>100k+</h2>
+            <p>Successful Alumni</p>
+        </div>
+        <div class="stat-item">
+            <h2>80+</h2>
+            <p>Campuses <Area></Area></p>
+        </div>
+         <div class="stat-item">
+            <h2>50+</h2>
+            <p>Educational <Area></Area></p>
+        </div>
+         <div class="stat-item">
+            <h2>100+</h2>
+            <p>Staff Educational</p>
+        </div>
+    </section>
+
+    <section class="wall-of-fame">
+        <div class="section-header">
+            <h2>Our National Pride</h2>
+        </div>
+        <div class="topper-grid">
+            <div class="topper-card">
+                <img src="zz.jpg" alt="Student">
+                <div class="topper-info">
+                    <h3>Usman Shahid</h3>
+                    <p>MDCAT Topper - 1st Position</p>
+                    <span class="marks-badge">1092 / 1100</span>
+                </div>
+            </div>
+            <div class="topper-card">
+                <img src="yy.jpg" alt="Student">
+                <div class="topper-info">
+                    <h3>Ayesha Noor</h3>
+                    <p>FSc (ICS) - 1st Position</p>
+                    <span class="marks-badge">1088 / 1100</span>
+                </div>
+            </div>
+            <div class="topper-card">
+                <img src="mm.jpg">
+                <div class="topper-info">
+                    <h3>Meerab Fatima</h3>
+                    <p>ECAT Specialist - Merit #1</p>
+                    <span class="marks-badge">1085 / 1100</span>
+                </div>
+            </div>
+        
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            
+            <div class="footer-logo-section">
+                <h2>KIPS COLLEGE</h2>
+                <p>Developing leaders for a better tomorrow through conceptual learning and character building. Pakistan's #1 result producer for 30+ years.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Programs</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-caret-right"></i> FSc Pre-Medical</a></li>
+                    <li><a href="#"><i class="fas fa-caret-right"></i> FSc Pre-Engineering</a></li>
+                    <li><a href="#"><i class="fas fa-caret-right"></i> ICS / I.Com</a></li>
+                    <li><a href="#"><i class="fas fa-caret-right"></i> MDCAT / ECAT</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-caret-right"></i> Admissions</a></li>
+                    <li><a href="#"><i class="fas fa-caret-right"></i> Scholarships</a></li>
+                    <li><a href="#"><i class="fas fa-caret-right"></i> LMS Portal</a></li>
+                    <li><a href="#"><i class="fas fa-caret-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Newsletter</h4>
+                <p style="color: #adb5bd; font-size: 13px; margin-bottom: 15px;">Subscribe for latest updates & entry test news.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email Address">
+                    <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 KIPS Educational Network. All rights reserved.</p>
+            
+            <div>
+                <a href="why choose us.html" class="home-center-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Choose Us - KIPS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: url('pic11.jpg') no-repeat center/cover;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #003d7a;
+            text-align: center; margin-top: 20px;
+        }
+
+        .hero h1 { font-size: 50px; margin-top: 20px; }
+        .hero h2 { font-size: 30px; margin-top: 10px; }
+
+        /* BENEFITS */
+        .benefits { padding: 50px; text-align: center; margin-top: 20px; }
+        .benefit-cards { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 30px; }
+        .card {
+            background: #003d7a;
+            padding: 20px;
+            width: 250px;
+            margin: 10px;
+            border-radius: 10px;
+            transition: 0.3s;
+            color: aliceblue;
+        }
+        .card:hover { transform: translateY(-10px); }
+
+        /* STATS */
+        .stats {
+            background: #003d7a;
+            color: white;
+            padding: 50px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+        .stats h2 { font-size: 40px; }
+
+        /* --- STYLISH PREPARATION BUTTON SECTION (NEW) --- */
+        .prep-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: #f0f4f8;
+            position: relative;
+        }
+
+        .btn-prep {
+            display: inline-block;
+            padding: 20px 60px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(45deg, #003d7a, #00c6ff);
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0, 61, 122, 0.4);
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-prep:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 61, 122, 0.6);
+            background: linear-gradient(45deg, #00c6ff, #003d7a);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* TESTIMONIALS */
+        .testimonials { padding: 50px; text-align: center; }
+        .testimonial-box { display: flex; justify-content: center; flex-wrap: wrap; }
+        .testimonial { background: whitesmoke; margin: 10px; padding: 20px; width: 300px; border-radius: 10px; }
+
+        /* FEATURES */
+        .features { padding: 50px; background: #f4f4f4; }
+        .feature-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .feature-card {
+            width: 300px;
+            background: #003d7a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            color: white;
+        }
+        .feature-card img { width: 100%; height: 200px; object-fit: cover; }
+        .feature-content { padding: 15px; }
+
+        /* TOP BUTTON */
+        #topBtn {
+            position: fixed; bottom: 20px; right: 20px; background: yellow;
+            color: black; border: none; padding: 12px 15px; border-radius: 50%;
+            cursor: pointer; display: none; z-index: 1000; font-weight: bold;
+        }
+
+        /* CTA SECTION */
+        .cta { background: #003d7a; color: white; text-align: center; padding: 40px; }
+        .cta button {
+            padding: 12px 25px; font-size: 18px; border: none; background: yellow;
+            color: #003d7a; cursor: pointer; border-radius: 5px; font-weight: bold; transition: 0.3s;
+        }
+        .cta button:hover { background: white; }
+
+        /* NAVBAR */
+        .navbar { background: #003d7a; padding: 15px 50px; color: white; font-size: 22px; font-weight: bold; }
+
+        /* HOME SECTION */
+        .home-section { padding: 30px; text-align: center; background: #f8f9fa; }
+        .btn-home {
+            display: inline-block; padding: 12px 40px; background: linear-gradient(135deg, #003d7a, #005bb5);
+            color: white; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 50px;
+            transition: 0.4s; box-shadow: 0 4px 15px rgba(0, 61, 122, 0.3);
+        }
+        .btn-home:hover { background: white; color: #003d7a; border: 2px solid #003d7a; }
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>KIPS College</h2>
+    </div>
+
+    <section class="hero">
+        <div>
+            <h1>Why Choose KIPS College</h1>
+            <h2>Building Futures with Excellence</h2>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <h2>Our Key Advantages</h2>
+        <div class="benefit-cards">
+            <div class="card"><h3>Expert Faculty</h3><p>Highly qualified teachers.</p></div>
+            <div class="card"><h3>Proven Results</h3><p>Top positions every year.</p></div>
+            <div class="card"><h3>Modern Campus</h3><p>Advanced facilities.</p></div>
+            <div class="card"><h3>Comprehensive Programs</h3><p>Matric & Entry Tests.</p></div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div><h2>95%</h2><p>Success Rate</p></div>
+        <div><h2>5000+</h2><p>Students</p></div>
+        <div><h2>100+</h2><p>Top Positions</p></div>
+    </section>
+
+    <!-- --- PREPARATION BUTTON ADDED HERE --- -->
+    <section class="prep-section">
+        <a href="Preparation.html" class="btn-prep">
+            <i class="fas fa-book-open"></i> Start Preparation
+        </a>
+    </section>
+
+    <section class="testimonials">
+        <h2>What Students Say</h2>
+        <div class="testimonial-box">
+            <div class="testimonial"><p>"KIPS helped me achieve my dream."</p><h4>- Ali</h4></div>
+            <div class="testimonial"><p>"Best teachers and environment."</p><h4>- Sara</h4></div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 style="text-align:center; margin-bottom:30px; color:#003d7a;">Why Students Choose Us</h2>
+        <div class="feature-container">
+            <div class="feature-card">
+                <img src="pic9.jpg" alt="Smart Classrooms">
+                <div class="feature-content"><h3>Smart Classrooms</h3><p>Modern technology.</p></div>
+            </div>
+            <div class="feature-card">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94" alt="Testing System">
+                <div class="feature-content"><h3>Regular Testing System</h3><p>Weekly tests.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <button id="topBtn" onclick="goTop()">↑Go to top</button>
+
+    <section class="cta">
+        <h2>Join KIPS Today!</h2><br>
+        <button>Apply Now</button>
+    </section>
+
+    <div class="home-section">
+        <a href="index.html" class="btn-home"><i class="fas fa-home"></i> Back to Home</a>
+    </div>
+
+    <script>
+        window.onscroll = function() {
+            let btn = document.getElementById("topBtn");
+            if (document.documentElement.scrollTop > 200) { btn.style.display = "block"; }
+            else { btn.style.display = "none"; }
+        };
+        function goTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    </script>
+
+</body>
+</html>

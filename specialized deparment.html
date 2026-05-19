@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specialized Departments | KIPS College</title>
+    <style>
+        /* Smooth Scroll Functionality */
+        html { scroll-behavior: smooth; }
+
+        body { 
+            font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif; 
+            margin: 0; padding: 0;
+            background-color: #f0f4f8; color: #333; 
+        }
+
+        /* Navbar & Header */
+        .navbar {
+            background: linear-gradient(90deg, #003366, #00509d);
+            color: white; text-align: center;
+            padding: 15px; font-size: 24px; font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header { 
+            background: #003366; 
+            color: white; padding: 40px 20px; text-align: center;
+            border-bottom: 3px solid #ffcc00;
+        }
+
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; 
+        text-align: center;}
+        
+        .intro-text h2 { color: #003366; font-size: 2rem; margin-bottom: 10px; }
+        .intro-text p { color: #555; font-size: 1.1rem; text-align: center; margin-bottom: 50px; }
+
+        /* Department Grid */
+        .dept-grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+
+        /* Modern Card Styling */
+        .dept-card { 
+            background: white; border-radius: 15px;
+            overflow: hidden; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            border-bottom: 4px solid #003366;
+            position: relative;
+        }
+        .dept-card:hover { 
+            transform: translateY(-15px); 
+            box-shadow: 0 15px 30px rgba(0,51,102,0.2);
+            border-bottom: 4px solid #ffcc00;
+        }
+
+        .dept-content { padding: 30px; text-align: center; }
+        .dept-content h3 { color: #003366; font-size: 1.4rem; margin-bottom: 15px; }
+        .dept-content p { font-size: 14px; color: #666; line-height: 1.6; }
+
+        /* General Button Style */
+        .btn { 
+            display: inline-block; margin-top: 20px; 
+            padding: 10px 25px; background: #003366;
+            color: white; text-decoration: none;
+            border-radius: 50px; font-weight: bold; 
+            transition: 0.3s; 
+        }
+        .btn:hover { background: #ffcc00; color: #003366; transform: scale(1.05); }
+
+        /* --- Attractive Footer --- */
+        footer {
+            background: #002244;
+            color: #ffffff;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px; padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            color: #ffcc00; margin-bottom: 25px;
+            font-size: 1.3rem; border-left: 4px solid #ffcc00; padding-left: 10px;
+        }
+
+        /* Footer Action Buttons (Home & Top) */
+        .footer-actions {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .home-btn { 
+            background: #ffcc00; color: #002244; 
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+            margin-left: 300px;
+        }
+        .top-btn { 
+            background: yellow; color: black; 
+            box-shadow: 0 4px 15px  rgba(255, 255, 255, 0.1);
+            margin-left: 700px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+            opacity: 0.9;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px; color: #aaa;
+        }
+    </style>
+</head>
+<body id="top"> <!-- ID for "Go to Top" link -->
+
+<div class="navbar">
+    🏆 KIPS COLLEGE
+</div>
+<br><br>
+<header>
+    <h1>KIPS College Specialized Departments</h1>
+    <p>Empowering Minds through Subject Excellence</p>
+</header>
+
+<div class="container">
+    <div class="intro-text">
+        <h2>Explore Our Academic Wings</h2>
+        <p>Har department modern labs aur tajurba-kar faculty se lais hai taake aapko behtareen taleem mil sakay.</p>
+    </div>
+
+    <div class="dept-grid">
+        <div class="dept-card">
+            <div class="dept-content">
+                <h3>Physics Department</h3>
+                <p>Advance labs aur numerical problems ki behtareen tayari ke liye mashhoor.</p>
+                <a href="physics.html" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="dept-card">
+            <div class="dept-content">
+                <h3>Chemistry Department</h3>
+                <p>Practical organic aur inorganic chemistry ke liye fully equipped laboratories.</p>
+                <a href="chemistry.html" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="dept-card">
+            <div class="dept-content">
+                <h3>Biology Department</h3>
+                <p>MDCAT focus aur conceptual learning ke liye expert medical faculty.</p>
+                <a href="biology.html" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="dept-card">
+            <div class="dept-content">
+                <h3>Mathematics Department</h3>
+                <p>Logic building aur ECAT preparation ke liye advanced math techniques.</p>
+                <a href="Mathematical.html" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="dept-card">
+            <div class="dept-content">
+                <h3>Computer Science</h3>
+                <p>Programming aur modern IT infrastructure ke sath coding ki dunya mein qadam rakhein.</p>
+                <a href="computer science.html" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <div class="dept-card">
+            <div class="dept-content">
+                <h3>English Department</h3>
+                <p>Communication skills aur linguistic excellence ke liye dedicated training.</p>
+                <a href="english.html" class="btn">View Details</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>About KIPS</h3>
+            <p>KIPS has revolutionized the education system in Pakistan by providing quality coaching and academic guidance since decades.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>📍 Johar Town, Lahore, Pakistan</p>
+            <p>📞 +92 42 111 547 786</p>
+            <p>📧 info@kipscollege.edu.pk</p>
+        </div>
+    </div>
+
+    <!-- Proper Buttons: Home & Go to Top -->
+    <div class="footer-actions">
+        <a href="index.html" class="action-btn home-btn">🏠 Home</a>
+        <a href="#top" class="action-btn top-btn">⬆️ Go to Top</a>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 KIPS College | Designed for Excellence
+    </div>
+</footer>
+
+</body>
+</html>

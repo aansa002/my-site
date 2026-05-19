@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIPS LMS | Ultimate Guide 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/dist/css/all.min.css">
+    
+    <style>
+        :root {
+            --kips-blue: #003366;
+            --kips-dark: #001a33;
+            --kips-yellow: #ffcc00; 
+            --kips-light-blue: #f0f7ff;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f1f5f9; color: #334155; line-height: 1.6; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--kips-blue);
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 26, 51, 0.2);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-icon { 
+            background: var(--kips-yellow); color: var(--kips-blue);
+            width: 50px; height: 50px; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; transform: rotate(-5deg); transition: 0.3s;
+        }
+        .logo-area:hover .logo-icon { transform: rotate(0deg) scale(1.1); }
+        .logo-text { font-family: 'Montserrat'; font-size: 1.8rem; color: white; font-weight: 900; letter-spacing: 1px; }
+
+        /* --- ULTRA HERO --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(0,51,102,0.95), rgba(0,26,51,0.95)), 
+                        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-attachment: fixed;
+            padding: 150px 20px; text-align: center; color: white;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+        .hero h1 { font-size: 4rem; font-family: 'Montserrat'; text-shadow: 2px 4px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.4rem; max-width: 800px; margin: 20px auto 40px; opacity: 0.9; }
+
+        /* --- SUCCESS PATHWAY (New Section) --- */
+        .pathway { padding: 100px 10%; text-align: center; }
+        .path-grid { display: flex; justify-content: space-between; position: relative; margin-top: 50px; flex-wrap: wrap; gap: 30px; }
+        .path-item { flex: 1; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; min-width: 250px; }
+        .path-item i { font-size: 2.5rem; color: var(--kips-blue); margin-bottom: 15px; }
+        .path-item::after { content: '\f105'; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: -20px; top: 50%; font-size: 2rem; color: var(--kips-yellow); }
+        .path-item:last-child::after { display: none; }
+
+        /* --- LMS CARDS --- */
+        .grid-section { padding: 100px 8%; background: var(--kips-light-blue); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .glass-card {
+            background: var(--white); padding: 50px 35px; border-radius: 30px;
+            transition: 0.5s; border: 1px solid rgba(255,255,255,0.8);
+            text-align: center; overflow: hidden; position: relative;
+        }
+        .glass-card:hover { transform: translateY(-20px); box-shadow: 0 30px 60px rgba(0, 51, 102, 0.15); }
+        .glass-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--kips-yellow); }
+        .glass-card i { font-size: 4rem; color: var(--kips-blue); margin-bottom: 25px; }
+
+        /* --- BIG & GLOWING ROCKET GO TOP --- */
+        .go-top-floating {
+            position: fixed; bottom: 40px; right: 40px;
+            background: var(--kips-yellow); color: var(--kips-blue);
+            width: 100px; height: 100px; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-decoration: none; font-weight: 800; font-size: 0.7rem;
+            box-shadow: 0 15px 40px rgba(255, 204, 0, 0.6); z-index: 2000;
+            border: 6px solid white; transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            animation: bounce 3s infinite;
+        }
+        .go-top-floating i { font-size: 2.2rem; margin-bottom: 5px; }
+        .go-top-floating:hover { transform: scale(1.2) rotate(10deg); background: white; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- FOOTER --- */
+        footer { background: var(--kips-dark); padding: 120px 8% 50px; color: white; text-align: center; clip-path: polygon(0 15%, 100% 0, 100% 100%, 0% 100%); }
+        
+        .footer-cta h2 { font-size: 2.5rem; font-family: 'Montserrat'; color: var(--kips-yellow); margin-bottom: 40px; }
+
+        /* --- HOME BUTTON WITH DYNAMIC ICON --- */
+        .home-btn-premium {
+            background: var(--white); color: var(--kips-blue);
+            padding: 20px 60px; border-radius: 100px; text-decoration: none;
+            font-weight: 800; font-size: 1.3rem; display: inline-flex; align-items: center; gap: 20px;
+            transition: 0.4s; box-shadow: 0 10px 30px rgba(255, 204, 0, 0.2);
+            border: 3px solid var(--kips-yellow);
+        }
+        .home-btn-premium i { font-size: 1.7rem; color: var(--kips-yellow); transition: 0.4s; }
+        .home-btn-premium:hover { background: var(--kips-yellow); color: var(--kips-blue); transform: scale(1.05); }
+        .home-btn-premium:hover i { transform: rotate(360deg); color: var(--kips-blue); }
+
+        .copyright { margin-top: 60px; color: #64748b; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .path-item::after { display: none; }
+            .go-top-floating { width: 80px; height: 80px; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <nav>
+        <a href="#" class="logo-area">
+            <div class="logo-icon">K<i class=
+                "fas fa-user-graduate"></i></div>
+            <span class="logo-text">KIPS COLLEGE</span>
+        </a>
+        <div style="display: flex; gap: 20px;" class="nav-links">
+           
+        </div>
+    </nav>
+<br>
+    <section class="hero">
+        <h1>Transform Your Learning</h1>
+        <p>Your gateway to academic excellence. Access top-tier lectures, smart quizzes, and detailed analytics all in one place.</p>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <a href="#" style="background: var(--kips-yellow); color: var(--kips-blue);
+             padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 800;">
+             Get Started <i class="fas fa-arrow-right"></i></a>
+            <a href="#" style="background: rgba(255,255,255,0.1); color: white; padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 600; border: 1px solid white; backdrop-filter: blur(5px);">View Demo</a>
+        </div>
+    </section>
+
+    <section class="pathway">
+        <h2 style="font-family: Montserrat; font-size: 2.5rem; color: var(--kips-blue);">Your Journey to Success</h2>
+        <div class="path-grid">
+            <div class="path-item">
+                <i class="fas fa-user-plus"></i>
+                <h3>Register</h3>
+                <p>Get your credentials from your campus.</p>
+            </div>
+            <div class="path-item">
+                <i class="fas fa-book-reader"></i>
+                <h3>Learn</h3>
+                <p>Watch interactive video lectures.</p>
+            </div>
+            <div class="path-item">
+                <i class="fas fa-tasks"></i>
+                <h3>Practice</h3>
+                <p>Attempt daily quizzes and tests.</p>
+            </div>
+            <div class="path-item">
+                <i class="fas fa-medal"></i>
+                <h3>Excel</h3>
+                <p>Analyze results and top the boards.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid-section">
+        <div class="grid">
+            <div class="glass-card">
+                <i class="fas fa-cloud-download-alt"></i>
+                <h3>Offline Access</h3>
+                <p>Download your study materials and watch them even without an internet connection.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Having trouble? Our technical support team is always available to help you out.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Smart Insights</h3>
+                <p>Detailed performance graphs to help you identify your weak points and improve.</p>
+            </div>
+             <div class="glass-card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Best College</h3>
+                <p>College performance graphs to help you identify 
+                    your weak points and improve.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 100px 10%; background: white; text-align: center;">
+        <h2 style="font-family: Montserrat; color: var(--kips-blue);">Empowering 50,000+ Students Daily</h2>
+        <p style="margin: 30px auto; max-width: 900px; color: #64748b;">KIPS LMS is not just a portal, it's a digital ecosystem designed for the modern Pakistani student. From Matric to FSc and Entry Tests, we cover every step of your educational journey with precision and care.</p>
+        <img src="noor.jpg" style="max-width: 400%; width: 100%;">
+    </section>
+
+    <a href="#top" class="go-top-floating">
+        <i class="fas fa-arrow-up"></i>
+        <span>Go to top</span>
+    </a>
+
+    <footer>
+        <div class="footer-cta">
+            <h2>Ready to start your journey?</h2>
+            <a href="Preparation.html" class="home-btn-premium">
+                <i class="fas fa-house-user"></i>
+                Back to Home Page
+            </a>
+        </div>
+        
+        <div class="copyright">
+            <div style="font-size: 2rem; margin-bottom: 20px; display: flex; justify-content: center; gap: 25px;">
+                <i class="fab fa-facebook"></i><i class="fab fa-instagram"></i><i class="fab fa-youtube"></i><i class="fab fa-twitter"></i>
+            </div>
+            &copy; 2026 KIPS College Pakistan | Digital Learning Division.
+        </div>
+    </footer>
+
+</body>
+</html>

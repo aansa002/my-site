@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Life | KIPS College Premium</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        
+        :root {
+            --blue: #003087;
+            --gold: #ffcc00;
+            --dark: #001e54;
+            --glass: #001e54;
+        }
+
+        /* --- NEW NAVIGATION BAR --- */
+        nav {
+            background: var(--dark);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-area i {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .logo-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* 1. ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,48,135,0.7), rgba(0,30,84,0.9)), 
+            url('https://images.unsplash.com/photo-1523050853063-91589436026e?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 15px; animation: fadeInUp 1s ease; font-weight: 700; }
+        .hero p { font-size: 1.4rem; max-width: 800px; animation: fadeInUp 1.2s ease; opacity: 0.9; }
+
+        /* 3. STATS BAR */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: -100px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .stat-card {
+            background: white;
+            padding: 40px 30px;
+            width: 280px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            border-top: 5px solid var(--gold);
+        }
+        .stat-card:hover { transform: translateY(-10px); }
+        .stat-card i { font-size: 3rem; color: var(--blue); margin-bottom: 15px; }
+        .stat-card h3 { font-size: 2.5rem; color: var(--dark); }
+
+        /* 4. HUB GRID SECTION */
+        .container { max-width: 1200px; margin: 120px auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { font-size: 3.2rem; color: var(--blue); text-transform: uppercase; letter-spacing: 2px; }
+        .section-title .line { width: 120px; height: 6px; background: var(--gold); margin: 20px auto; border-radius: 10px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: 0.4s ease;
+        }
+        .card:hover { transform: scale(1.02); }
+        .card-img { height: 260px; background-size: cover; background-position: center; }
+        
+        .img-1 { background-image: url('https://images.unsplash.com/photo-1511578314322-379afb476865?w=800'); }
+        .img-2 { background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=800'); }
+        .img-3 { background-image: url('pic21.jpg'); }
+        .img-4 { background-image: url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=800'); }
+
+        .card-body { padding: 40px; text-align: center; }
+        .card-body h3 { color: var(--blue); font-size: 1.8rem; margin-bottom: 15px; }
+        
+        .btn {
+            background: var(--blue);
+            color: white;
+            padding: 12px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        .btn:hover { background: transparent; border-color: var(--blue); color: var(--blue); }
+
+        /* 5. TESTIMONIALS SECTION */
+        .testimonials { background: #fff; padding: 100px 20px; text-align: center; }
+        .testi-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 50px; }
+        .testi-card { background: #f9f9f9; padding: 40px; border-radius: 20px; max-width: 400px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .testi-card p { font-style: italic; font-size: 1.1rem; }
+        .testi-card h4 { margin-top: 20px; color: var(--blue); }
+
+        /* 6. GO TO TOP BUTTON */
+        .go-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+        .go-top:hover { transform: translateY(-5px); background: var(--blue); color: white; }
+
+        /* 7. FOOTER */
+        footer { background: var(--dark); color: white; padding: 80px 20px 20px; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: left; }
+        .footer-bottom { margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; opacity: 0.7; text-align: center; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .go-top span { display: none; }
+            .nav-links { display: none; } /* Mobile par links hide kar diye hain */
+        }
+    
+        .home-btn{
+            background-color: #ffcc00;color: #000;
+            text-align: center;margin-left: 550px;
+            margin-right: 500px;
+            font-weight: bolder;
+            border-radius: 900px;
+            margin-top: 30px;
+            height: 50px;text-align: center;
+        
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body id="home">
+
+    <nav>
+        <a href="#home" class="logo-area">
+            <i class="fas fa-university"></i>
+            <div class="logo-text">
+                <h2>KIPS COLLEGE</h2>
+                <span>Excellence in Education</span>
+            </div>
+        </a>
+       
+    </nav>
+<br>
+    <a href="#home" class="go-top">
+        <i class="fas fa-arrow-up"></i>
+        <span>GO TO TOP</span>
+    </a>
+
+    <header class="hero">
+        <div style="background: var(--glass); padding: 50px; border-radius: 40px; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.2);">
+            <h1>Life at KIPS College</h1>
+            <p>Where academic excellence meets holistic development. Join the community of future leaders and innovators.</p>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <i class="fas fa-award"></i>
+            <h3>98%</h3>
+            <p>Success Rate</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-laptop-code"></i>
+            <h3>15+</h3>
+            <p>Tech Societies</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-handshake"></i>
+            <h3>100+</h3>
+            <p>Partner Firms</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Vibrant Ecosystem</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-img img-1"></div>
+                <div class="card-body">
+                    <h3>Events & Galas</h3>
+                    <p>From tech-fests to cultural nights, life at KIPS is always buzzing with energy.</p>
+                    <a href="Explore Events.html" class="btn">Explore Events</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img img-2"></div>
+                <div class="card-body">
+                    <h3>Premium Facilities</h3>
+                    <p>Experience learning in digital classrooms and world-class science laboratories.</p>
+                    <a href="tour.html" class="btn">Take a Tour</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img img-3"></div>
+                <div class="card-body">
+                    <h3>Student Council</h3>
+                    <p>Our student body represents leadership, discipline, and the true KIPSian spirit.</p>
+                    <a href="council.html" class="btn">Meet Council</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img img-4"></div>
+                <div class="card-body">
+                    <h3>Sports Complex</h3>
+                    <p>Nurturing physical health through professional coaching and mega sports festivals.</p>
+                    <a href="sports.html" class="btn">View Sports</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>What KIPSians Say</h2>
+            <div class="line"></div>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card">
+                <p>"KIPS didn't just give me an education; it gave me the confidence to lead. The student council experience was life-changing."</p>
+                <h4>— Ahmed Ali (President '25)</h4>
+            </div>
+            <div class="testi-card">
+                <p>"The blend of sports and studies is perfect here. The annual gala is something we wait for all year!"</p>
+                <h4>— Sara Khan (Sports Captain)</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>KIPS College</h3>
+                <p style="margin-top: 15px; opacity: 0.7;">Leading the way in quality education since 1988. We build characters, not just careers.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul style="list-style: none; margin-top: 15px; opacity: 0.7;">
+                    <li><a href="#" style="color: white; text-decoration: none;">Admissions 2026</a></li>
+                    <li><a href="#" style="color: white; text-decoration: none;">Scholarships</a></li>
+                    <li><a href="#" style="color: white; text-decoration: none;">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Follow Us</h3>
+                <div style="margin-top: 15px; display: flex; gap: 20px; font-size: 1.5rem;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 KIPS College Premium. All Rights Reserved.
+        </div>
+    </footer>
+  <!-- --- STYLISH HOME NAVIGATION --- -->
+    <section class="home-btn">
+        <a href="index.html" class="btn-home">
+            <i class="fas fa-house-chimney"></i>
+            Back to Home Page
+        </a>
+    </section>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology Department | KIPS College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --kips-yellow: #FFD700; 
+            --navy-blue: #001f3f; /* Deep Navy Blue */
+            --kips-blue: #003d7a;
+            --white: #ffffff;
+            --light-bg: #f0f4f8;
+            --accent-blue: #0056b3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light-bg); color: #333; line-height: 1.6; }
+
+        /* --- HEADER --- */
+        header { 
+            background: var(--navy-blue); 
+            color: white; 
+            padding: 20px 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 4px solid var(--kips-yellow);
+        }
+        .logo-h1 { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+        .logo-h1 span { color: var(--kips-yellow); }
+
+        /* --- HERO SECTION --- */
+        .dept-hero {
+            background: linear-gradient(rgba(0, 31, 63, 0.85), rgba(0, 31, 63, 0.85)), 
+                        url('https://images.pexels.com/photos/3039885/pexels-photo-3039885.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .dept-hero h1 { font-size: 3.5rem; text-transform: uppercase; margin-bottom: 10px; }
+        .dept-hero p { font-size: 1.2rem; color: var(--kips-yellow); font-weight: 300; max-width: 700px; }
+
+        .container { max-width: 1200px; margin: auto; padding: 60px 20px; }
+
+        /* --- VISION SECTION --- */
+        .vision-box {
+            background: var(--navy-blue);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .vision-box h2 { color: var(--kips-yellow); margin-bottom: 15px; }
+
+        /* --- INFO BOXES --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            transition: 0.3s;
+            border-left: 5px solid var(--navy-blue);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .info-card:hover { transform: translateY(-10px); background: var(--navy-blue); color: white; }
+        .info-card i { font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 20px; }
+        .info-card:hover i { color: var(--kips-yellow); }
+
+        /* --- ROADMAP SECTION --- */
+        .roadmap { background: #e2e8f0; padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--navy-blue); }
+        .section-title div { width: 80px; height: 4px; background: var(--kips-yellow); margin: 10px auto; }
+
+        /* --- FAQ SECTION --- */
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        .faq-item h4 { color: var(--navy-blue); display: flex; justify-content: space-between; }
+
+        /* --- FOOTER & BUTTONS --- */
+        footer { background: var(--navy-blue); color: #ccc; padding: 40px 0; text-align: center; }
+        
+        .bottom-nav {
+            background: #000b1a;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .btn-bottom {
+            padding: 12px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .home-btn { background-color:#FFD700;
+             border: 2px solid white; color: black; }
+        .home-btn:hover { background: white; color: var(--navy-blue); }
+        .top-btn { background: var(--kips-yellow);
+             color: var(--navy-blue);
+              border: 2px solid var(--kips-yellow);
+            margin-left: 400px; }
+        .top-btn:hover { background: transparent; color: var(--kips-yellow); }
+
+        @media (max-width: 768px) {
+            .vision-box { grid-template-columns: 1fr; text-align: center; }
+            .dept-hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-h1">KIPS<span>BIOLOGY</span></div>
+        <div style="font-size: 14px; font-weight: 600;">SESSION 2026</div>
+    </header>
+
+    <section class="dept-hero">
+        <h1>Biology Department</h1>
+        <p>Unlocking the Secrets of Nature and Life Science</p>
+    </section>
+
+    <div class="container">
+        <!-- Vision Section -->
+        <div class="vision-box">
+            <div>
+                <h2>Our Vision</h2>
+                <p>Hamara vision talaba ko sirf kitabi ilm dena nahi balkay unhein un ki amli zindagi (Medical Fields) ke liye tayyar karna hai. Hum chahte hain ke har KIPSian biology ke concepts ko dil se samjhe.</p>
+            </div>
+            <div>
+                <h2>Our Mission</h2>
+                <p>Modern labs, behtareen faculty aur conceptual methodology ke zariye Pakistan ke behtareen doctors paida karna hamara mission hai.</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Core Areas of Study</h2>
+            <div></div>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-dna"></i>
+                <h3>Molecular Biology</h3>
+                <p>Study of DNA, RNA, and protein synthesis with modern visual aids.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-seedling"></i>
+                <h3>Botany & Ecology</h3>
+                <p>Plants life cycle aur environment ke sath unka talluq.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Human Physiology</h3>
+                <p>Insani jism ke mukhtalif systems aur unki working ki gehrai.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-user-md"></i>
+                <h3>MDCAT Special</h3>
+                <p>Past papers analysis aur entry test techniques ki training.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Roadmap Section -->
+    <div class="roadmap">
+        <div class="container">
+            <div class="section-title">
+                <h2>Learning Roadmap</h2>
+                <div></div>
+            </div>
+            <div style="background: white; padding: 30px; border-radius: 15px;">
+                <p><strong>Step 01:</strong> Basic Cellular Concepts & Biochemistry</p><hr style="margin: 15px 0; opacity: 0.2;">
+                <p><strong>Step 02:</strong> Biodiversity & Kingdom Classification</p><hr style="margin: 15px 0; opacity: 0.2;">
+                <p><strong>Step 03:</strong> Functional Biology & Human Systems</p><hr style="margin: 15px 0; opacity: 0.2;">
+                <p><strong>Step 04:</strong> Applied Biology & Biotechnology</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="container">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <div></div>
+        </div>
+        <div class="faq-item">
+            <h4>KIPS Biology Labs mein kya facilities hain? <span>+</span></h4>
+            <p style="margin-top: 10px; color: #666;">Hamari labs high-tech microscopes aur har tarah ke biological specimens se lais hain.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Kya MDCAT ki tayyari classes ke sath hoti hai? <span>+</span></h4>
+            <p style="margin-top: 10px; color: #666;">Jee bilkul, har lecture ke baad entry test ke MCQs discuss kiye jate hain.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 KIPS College | Faculty of Medical Sciences</p>
+    </footer>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <a href="specialized deparment.html" class="btn-bottom home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn-bottom top-btn">
+            <i class="fas fa-arrow-up"></i> Go Top
+        </button>
+    </div>
+
+</body>
+</html>

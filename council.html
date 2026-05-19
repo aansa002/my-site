@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIPS Student Council | Excellence in Leadership</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --kips-maroon: #001e54; 
+            --kips-gold: #c5a059;
+            --dark-bg: #1a1a1a;
+            --light-grey: #f8f9fa;
+        }
+
+        /* Smooth Scrolling Enable */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-grey);
+            color: #333;
+        }
+
+        /* Go to Top Button Styling */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--kips-gold);
+            color:black;
+            background-color: yellow;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--kips-maroon);
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--kips-maroon);
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            border-bottom: 3px solid var(--kips-gold);
+        }
+
+        /* Hero Section */
+        #top-anchor { position: absolute; top: 0; } /* Reference point for top */
+
+        .hero {
+            background: #001e54
+        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: #ddd;
+        }
+
+        /* Sections & Grid */
+        .section-padding { padding: 80px 10%; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--kips-maroon); position: relative; padding-bottom: 10px; }
+        .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--kips-gold); }
+
+        .council-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .member-card { background: white; border-radius: 10px; padding: 30px 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-top: 5px solid var(--kips-maroon); transition: 0.3s; }
+        .member-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(136, 0, 0, 0.15); }
+        .member-card i { font-size: 3.5rem; color: var(--kips-maroon); margin-bottom: 20px; }
+
+        /* Stats */
+        .stats { background: var(--kips-maroon); color: white; display: flex; justify-content: space-around; flex-wrap: wrap; padding: 50px 10%; text-align: center; }
+        .stat-item h3 { font-size: 2.5rem; margin-bottom: 5px; }
+
+        /* Table */
+        .table-container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background-color: var(--kips-maroon); color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #eee; }
+
+        /* Footer */
+        footer { background: var(--dark-bg); color: white; padding: 50px 10% 20px; text-align: center; }
+        .footer-logo { font-size: 2rem; font-weight: 700; margin-bottom: 20px; color: var(--kips-gold); }
+        .btn-apply { display: inline-block;
+             background: var(--kips-gold); color: white;
+              padding: 12px 35px; border-radius: 50px;
+               text-decoration: none; font-weight: bold; 
+               margin-top: 20px; transition: 0.3s; }
+               button{
+                background-color: yellow;
+                color:black;
+              padding: 12px 35px; border-radius: 50px;
+               text-decoration: none; font-weight: bold; 
+               margin-top: 20px; transition: 0.3s;
+            margin-left: 600px; }
+        a{
+            text-decoration: none;
+        }
+            
+
+               
+    </style>
+</head>
+<body>
+
+    <div id="top"></div>
+
+    <a href="#top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i> Go to Top
+    </a>
+    
+
+    <div class="top-bar">
+        <span><i class="fas fa-envelope"></i> info@kips.edu.pk</span>
+        <span><i class="fas fa-phone"></i> 111-KIPS (5477)</span>
+    </div>
+    <br>
+
+    <header class="hero">
+        <h1>KIPS STUDENT COUNCIL</h1>
+        <p>Leading with Knowledge, Integrity, Patriotism, and Service.</p>
+        <a href="#" class="btn-apply">RECRUITMENT 2026</a>
+    </header>
+
+    <main class="container">
+        <section class="section-padding">
+            <div class="section-title"><h2>Our Executive Body</h2></div>
+            <div class="council-container">
+                <div class="member-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Ali Murtaza</h3>
+                    <span>Head Boy</span>
+                </div>
+                <div class="member-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Zainab Fatima</h3>
+                    <span>Head Girl</span>
+                </div>
+                <div class="member-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Hamza Malik</h3>
+                    <span>Sports Captain</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-item"><h3>15+</h3><p>Departments</p></div>
+            <div class="stat-item"><h3>50+</h3><p>Annual Events</p></div>
+            <div class="stat-item"><h3>5000+</h3><p>Student Members</p></div>
+        </section>
+
+        <section class="section-padding">
+            <div class="section-title"><h2>Event Calendar 2026</h2></div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th>Month</th><th>Event Name</th><th>Lead Department</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>May</td><td>KIPS Annual Olympiad</td><td>Sports & Arts</td></tr>
+                        <tr><td>August</td><td>Independence Day Gala</td><td>Culture Society</td></tr>
+                        <tr><td>November</td><td>Career Counselling Expo</td><td>Academic Council</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+
+    <footer>
+        <div class="footer-logo">KIPS COLLEGE</div>
+        <p>KIPS is not just an institution; it's a movement for educational excellence.</p>
+        <div style="margin: 20px 0;">
+            <a href="#" style="color:white; margin:0 10px; font-size:1.5rem;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="color:white; margin:0 10px; font-size:1.5rem;"><i class="fab fa-instagram"></i></a>
+        </div>
+        <hr style="opacity: 0.2; margin-bottom: 20px;">
+        <p>&copy; 2026 KIPS Student Council. All Rights Reserved.</p>
+    </footer>
+<button><a href="Student life.html">🎪Home</a></button>
+
+</body>
+</html>

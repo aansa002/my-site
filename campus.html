@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Network | KIPS College Pakistan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --kips-red: yellow; /* Heading bars aur buttons ke liye */
+            --kips-dark: #1d3557; /* Dark Blue color */
+            --kips-blue: #457b9d;
+            --light: #f1faee;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: #fff; color: #333; margin: 0; }
+
+        /* 1. Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756defe93?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        .hero h1 { font-family: 'Oswald', sans-serif; font-size: 5rem; margin: 0; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.5rem; max-width: 800px; margin-top: 15px; }
+
+        /* 2. Stats Section - UPDATED TO DARK BLUE */
+        .stats-container {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            background: var(--kips-dark); /* Sirf iska color Dark Blue kiya gaya hai */
+            color: white; 
+            padding: 50px 10%;
+            text-align: center; 
+            margin-top: -60px; 
+            width: 90%; 
+            margin-left: auto; 
+            margin-right: auto;
+            border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .stat-box i { font-size: 2.5rem; margin-bottom: 10px; color: var(--kips-red); } /* Icons yellow rakhe hain taake standout karein */
+        .stat-box h2 { font-size: 3rem; margin: 0; }
+
+        /* 3. Search & Filter Section */
+        .filter-section { padding: 100px 20px 50px; text-align: center; background: var(--light); }
+        .search-box {
+            padding: 15px 30px; width: 100%; max-width: 600px;
+            border: 2px solid #ddd; border-radius: 50px; font-size: 1.1rem; outline: none;
+        }
+
+        /* 4. Detailed Campus Cards */
+        .campus-grid {
+            max-width: 1200px; margin: 50px auto; padding: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;
+        }
+        .card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: 0.4s;
+            border-bottom: 8px solid var(--kips-dark);
+        }
+        .card:hover { transform: translateY(-15px); border-bottom-color: var(--kips-red); }
+        
+        .card-img { height: 350px; background-size: cover; background-position: center; }
+        
+        .card-body { padding: 30px; }
+        .card-body h3 { font-size: 1.8rem; color: var(--kips-dark); margin-bottom: 20px; border-left: 5px solid var(--kips-red); padding-left: 15px; }
+        .campus-info { list-style: none; padding: 0; }
+        .campus-info li { padding: 12px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; }
+        .campus-info li i { color: var(--kips-red); margin-right: 15px; width: 20px; }
+
+        /* 5. Image Gallery Section */
+        .gallery-section { padding: 80px 5%; background: #222; color: white; text-align: center; }
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 40px;
+        }
+        .gallery-grid img { width: 100%; height: 400px; object-fit: cover; border-radius: 15px; filter: grayscale(30%); transition: 0.5s; }
+        .gallery-grid img:hover { filter: grayscale(0%); transform: scale(1.03); }
+
+        /* 6. Map Section */
+        .map-section { padding: 80px 20px; text-align: center; }
+        .map-container {
+            width: 100%; max-width: 1100px; margin: 30px auto;
+            border-radius: 20px; overflow: hidden; border: 5px solid var(--kips-dark);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* 7. Go To Top */
+        #goTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--kips-red); color: black; 
+            padding: 12px 25px; border-radius: 50px;
+            display: flex; justify-content: center; align-items: center;
+            text-decoration: none; font-weight: bold; font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000; transition: 0.3s;
+            visibility: hidden; opacity: 0;
+        }
+        #goTop.show { visibility: visible; opacity: 1; }
+        #goTop:hover { background: var(--kips-dark); color: white; transform: scale(1.1); }
+        #goTop i { margin-right: 8px; }
+
+        /* Footer CTA */
+        .footer-cta { background: var(--kips-dark); color: white; padding: 100px 20px; text-align: center; }
+        .btn-main {
+            padding: 15px 45px; background: var(--kips-red); color: black;
+            text-decoration: none; border-radius: 50px; font-weight: bold; display: inline-block; margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        .button{
+        background-color: yellow;
+    color: black;
+    text-decoration: none;text-align: center;
+    border-radius: 100%;
+    margin-left: 600px;
+    margin-right: 400px;
+    font-size: larger;
+    width: 100px;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+        }
+        a{
+            text-decoration: none;
+        }
+
+
+        @media (max-width: 768px) { .hero h1 { font-size: 3rem; } .gallery-grid img { height: 280px; } }
+    </style>
+</head>
+<body id="top-page">
+
+    <a href="#top-page" id="goTop" title="Back to Top">
+        <i class="fas fa-arrow-up"></i> Go To Top
+    </a>
+
+    <section class="hero">
+        <h1>KIPS NATIONAL NETWORK</h1>
+        <p>With over 150 campuses in 50+ cities, we are Pakistan's largest and most trusted educational network.</p>
+        <a href="#explore" class="btn-main">Explore Campuses</a>
+    </section>
+
+    <div class="stats-container">
+        <div class="stat-box"><i class="fas fa-university"></i><h2>150+</h2><p>CAMPUSES</p></div>
+        <div class="stat-box"><i class="fas fa-users"></i><h2>1.2M</h2><p>STUDENTS TAUGHT</p></div>
+        <div class="stat-box"><i class="fas fa-map-marked-alt"></i><h2>50+</h2><p>CITIES</p></div>
+        <div class="stat-box"><i class="fas fa-award"></i><h2>900+</h2><p>TOP POSITIONS</p></div>
+    </div>
+
+    <section class="filter-section" id="explore">
+        <h2>Find Your Nearest Campus</h2>
+        <div style="width: 60px; height: 4px; background: var(--kips-red); margin: 15px auto 30px;"></div>
+        <input type="text" class="search-box" placeholder="Search your city...">
+    </section>
+
+    <div class="campus-grid">
+        <div class="card">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="card-body">
+                <h3>Lahore Region</h3>
+                <ul class="campus-info">
+                    <li><i class="fas fa-location-dot"></i> Johar Town - Main Blvd</li>
+                    <li><i class="fas fa-phone"></i> (042) 111-547-775</li>
+                    <li><i class="fas fa-envelope"></i> info@kips.edu.pk</li>
+                </ul>
+                <a href="admission.html" class="btn-main" style="width:100%; text-align:center;">Admission Details</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="card-body">
+                <h3>Islamabad / Pindi</h3>
+                <ul class="campus-info">
+                    <li><i class="fas fa-location-dot"></i> G-9 Markaz, Islamabad</li>
+                    <li><i class="fas fa-phone"></i> (051) 4851234</li>
+                    <li><i class="fas fa-user-graduate"></i> Best Entry Test Prep</li>
+                </ul>
+                <a href="admission.html" class="btn-main" style="width:100%; text-align:center;">Admission Details</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="gallery-section">
+        <h2>Campus Life Gallery</h2>
+        <p>A glimpse inside our state-of-the-art facilities</p>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="Library">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Classroom">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Lab">
+        </div>
+    </section>
+
+    <section class="map-section">
+        <h2>Find Us On Google Maps</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3402.565735624734!2d74.268307!3d31.48113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919017f9e5781a7%3A0xe378510255a8220!2sKIPS%20College%20Johar%20Town%20Campus!5e0!3m2!1sen!2spk!4v1700000000000" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <h2>Ready to Join the Leaders?</h2>
+        <a href="admission.html" class="btn-main">Apply for Admission</a>
+    </section>
+
+    <script>
+        const goTopBtn = document.getElementById('goTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                goTopBtn.classList.add('show');
+            } else {
+                goTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+    <div class="button">
+    <a href="admission.html">🎪Home</a>
+    </div>
+
+
+</body>
+</html>

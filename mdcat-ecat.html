@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDCAT & ECAT Preparation | KIPS College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kips-blue: #003366; 
+            --kips-light-blue: #0056b3;
+            --kips-dark: #0a192f;
+            --gold: #ffcc00;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: #fdfdfd; color: #333; overflow-x: hidden; }
+
+        /* --- LOGO STYLE --- */
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            background: var(--gold);
+            color: var(--kips-blue);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        /* --- GO TO TOP STICKY BUTTON --- */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            z-index: 1001;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.4s;
+        }
+        .scroll-top:hover { background: #fff; transform: translateY(-5px); }
+
+        /* --- SUB-HERO SECTION --- */
+        .sub-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(10, 25, 47, 0.9)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 50px;
+        }
+        .sub-hero h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; }
+        .sub-hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; opacity: 0.9; }
+
+        /* --- ENTRANCE CATEGORIES --- */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 80px 10%;
+            margin-top: -100px;
+        }
+        .cat-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-bottom: 8px solid var(--kips-blue);
+            transition: 0.4s;
+        }
+        .cat-card:hover { transform: translateY(-10px); border-bottom-color: var(--gold); }
+        .cat-card i { font-size: 50px; color: var(--kips-blue); margin-bottom: 20px; }
+        .cat-card h2 { font-size: 28px; margin-bottom: 15px; color: var(--kips-blue); }
+        .cat-card p { color: #666; margin-bottom: 20px; line-height: 1.6; }
+        .cat-card .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: var(--kips-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .cat-card .btn:hover { background: var(--gold); color: black; }
+
+        /* --- PREP HIGHLIGHTS --- */
+        .features-section { padding: 80px 10%; background: #f4f7f9; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 36px; color: var(--kips-blue); }
+        .section-title span { color: var(--gold); }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .feature-item { text-align: center; }
+        .feature-item i { width: 80px; height: 80px; line-height: 80px; background: white; border-radius: 50%; font-size: 30px; color: var(--kips-blue); box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-bottom: 20px; transition: 0.3s; }
+        .feature-item:hover i { background: var(--kips-blue); color: white; }
+        .feature-item h4 { margin-bottom: 10px; font-size: 18px; }
+
+        /* --- TEST SERIES TABLE --- */
+        .test-series { padding: 80px 10%; background: white; }
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 16px;
+            text-align: left;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .styled-table thead tr { background-color: var(--kips-blue); color: #ffffff; font-weight: bold; }
+        .styled-table th, .styled-table td { padding: 15px 20px; }
+        .styled-table tbody tr { border-bottom: 1px solid #dddddd; }
+        .styled-table tbody tr:nth-of-type(even) { background-color: #f3f3f3; }
+        .styled-table tbody tr:last-of-type { border-bottom: 2px solid var(--kips-blue); }
+
+        /* --- FAQ SECTION --- */
+        .faq-section { padding: 80px 10%; background: #f4f7f9; }
+        .faq-item { background: white; padding: 20px; border-radius: 10px; margin-bottom: 15px; cursor: pointer; border-left: 5px solid var(--gold); }
+        .faq-item h4 { display: flex; justify-content: space-between; align-items: center; }
+        .faq-item p { margin-top: 10px; color: #666; display: none; }
+        .faq-item.active p { display: block; }
+
+        /* --- CALL TO ACTION --- */
+        .cta { background: var(--kips-blue); color: white; padding: 60px 10%; text-align: center; }
+        .cta h2 { font-size: 32px; margin-bottom: 20px; }
+        .cta .btn-gold { background: var(--gold); color: black; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 18px; display: inline-block; transition: 0.4s; }
+        .cta .btn-gold:hover { background: white; transform: scale(1.1); }
+
+        /* --- FOOTER --- */
+        .main-footer { background: var(--kips-dark); color: white; padding: 80px 10% 40px; border-top: 5px solid var(--gold); position: relative;}
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; }
+        .footer-col a { color: #bbb; text-decoration: none; display: block; margin-bottom: 10px; }
+        .footer-col a:hover { color: var(--gold); }
+
+        /* Home Button in Footer */
+        .footer-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .footer-home-btn:hover { background: white; transform: translateY(-3px); }
+
+    </style>
+</head>
+<body id="top">
+
+    <a href="#top" class="scroll-top">
+        <span>Go to Top</span>
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <header style="background: var(--kips-blue); padding: 15px 5%; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+        <a href="index.html" class="brand-container">
+            <div class="logo-icon">K</div>
+            <span style="color: var(--gold); font-size: 24px; font-weight: 800;">KIPS COLLEGE</span>
+        </a>
+        <a href="index.html" style="color: white; text-decoration: none; font-weight: 600; font-size: 14px;">
+           
+        </a>
+    </header>
+<br>
+    <section class="sub-hero">
+        <div>
+            <h1>MDCAT & ECAT Specialists</h1>
+            <p>Mastering Entry Tests with Pakistan's most successful preparation program. Join the league of future Doctors and Engineers.</p>
+        </div>
+    </section>
+
+    <section class="category-grid">
+        <div class="cat-card">
+            <i class="fas fa-hand-holding-medical"></i>
+            <h2>MDCAT Prep</h2>
+            <p>Comprehensive preparation for Medical & Dental College Admission Test. Includes Biology, Chemistry, Physics, and English conceptual mastery.</p>
+            <ul style="margin-bottom: 20px; color: #555; list-style: none;">
+                <li><i class="fas fa-check-circle" style="color: green;"></i> PMC Based Syllabus</li>
+                <li><i class="fas fa-check-circle" style="color: green;"></i> 15,000+ Practice MCQs</li>
+            </ul>
+            <a href="#" class="btn">View Schedule</a>
+        </div>
+        <div class="cat-card">
+            <i class="fas fa-cog"></i>
+            <h2>ECAT Prep</h2>
+            <p>Specialized training for Engineering College Admission Test (UET, NUST, GIKI, FAST). Focus on advanced Math and Physics logic.</p>
+            <ul style="margin-bottom: 20px; color: #555; list-style: none;">
+                <li><i class="fas fa-check-circle" style="color: green;"></i> UET Pattern Mock Tests</li>
+                <li><i class="fas fa-check-circle" style="color: green;"></i> Shortcut Techniques</li>
+            </ul>
+            <a href="#" class="btn">View Schedule</a>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="section-title">
+            <h2>Why KIPS <span>Entry Test</span> Prep?</h2>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <i class="fas fa-user-tie"></i>
+                <h4>Expert Faculty</h4>
+                <p>Learn from professors who have produced top merit list holders for decades.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-book-open"></i>
+                <h4>KIPS Publications</h4>
+                <p>Get exclusive access to KIPS prep books, notes, and practice papers.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-laptop-code"></i>
+                <h4>LMS Support</h4>
+                <p>24/7 access to video lectures, online quizzes, and performance analytics.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Test Analysis</h4>
+                <p>Detailed discussion after every test to identify and fix your weak areas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="test-series">
+        <div class="section-title">
+            <h2>Prep <span>Session</span> Details</h2>
+        </div>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Session Phase</th>
+                    <th>Duration</th>
+                    <th>Tests Included</th>
+                    <th>Focus Area</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Regular Session</td>
+                    <td>12 Weeks</td>
+                    <td>Unit Wise Tests</td>
+                    <td>Basic Concepts & Syllabus Completion</td>
+                </tr>
+                <tr>
+                    <td>Re-Prep Session</td>
+                    <td>6 Weeks</td>
+                    <td>Quarter & Half Syllabus</td>
+                    <td>Revision & Speed Building</td>
+                </tr>
+                <tr>
+                    <td>Test Session (FLPs)</td>
+                    <td>4 Weeks</td>
+                    <td>10+ Full Length Papers</td>
+                    <td>Time Management & Exam Simulation</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="faq-section">
+        <div class="section-title">
+            <h2>Frequently Asked <span>Questions</span></h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <h4>When do the sessions start? <i class="fas fa-plus"></i></h4>
+                <p>Normally, regular sessions start immediately after the Board Exams. Check your nearest campus for exact dates.</p>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <h4>Is KIPS LMS included in the fee? <i class="fas fa-plus"></i></h4>
+                <p>Yes, every registered student gets a personalized LMS account for online practice and resources.</p>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <h4>Do you offer scholarships? <i class="fas fa-plus"></i></h4>
+                <p>We offer merit-based scholarships based on your Board Exam marks and KIPS internal diagnostic tests.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Secure Your Future?</h2>
+        <p style="margin-bottom: 30px;">Online Admissions are now open for the upcoming session.</p>
+        <a href="#" class="btn-gold">Apply Online Now</a>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2 style="color: var(--gold); margin-bottom: 20px;">KIPS COLLEGE</h2>
+                <p style="color: #bbb; font-size: 14px;">Mastering the art of entrance exams. We don't just teach; we prepare you to win.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#">Admission Policy</a>
+                <a href="#">Fee Structure</a>
+                <a href="#">Campus Locator</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <a href="#">MDCAT Prep</a>
+                <a href="#">ECAT Prep</a>
+                <a href="#">FUNG Prep</a>
+                <a href="#">NUST Specials</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p style="color: #bbb; font-size: 14px;"><i class="fas fa-phone"></i> 042-111-547-775</p>
+                <p style="color: #bbb; font-size: 14px;"><i class="fas fa-envelope"></i> info@kips.edu.pk</p>
+                <div style="margin-top: 15px;">
+                    <i class="fab fa-facebook" style="margin-right: 10px;"></i>
+                    <i class="fab fa-instagram" style="margin-right: 10px;"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; border-top: 1px solid #333; padding-top: 20px;">
+            <p style="color: #666; font-size: 13px;">&copy; 2026 KIPS Educational Network. All Rights Reserved.</p>
+            
+            <a href="Preparation.html" class="footer-home-btn">
+                <i class="fas fa-home"></i> Back to Home Page
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

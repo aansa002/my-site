@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIPS College | Excellence in Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --kips-yellow: #FFD700; 
+            --kips-dark: #1d3557; 
+            --kips-blue: #457b9d;
+            --white: #ffffff;
+            --light-bg: #f5f7fb;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light-bg);
+         color: #333; line-height: 1.6; overflow-x: hidden; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header { 
+            background: var(--kips-dark); 
+            color: white; 
+            padding: 15px 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 3px solid var(--kips-yellow);
+        }
+        .logo-h1 { font-size: 28px; font-weight: 700;
+             text-transform: uppercase; letter-spacing: 2px; }
+        .logo-h1 span { color: var(--kips-yellow); }
+
+        nav { 
+            background: #003d7a; 
+            display: flex; 
+            justify-content: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        } 
+        
+        /* --- DROPDOWN STYLES --- */
+        .nav-item { position: relative; display: inline-block; }
+
+        nav a { 
+            color: white; 
+            padding: 18px 25px; 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 14px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            display: block;
+        } 
+        nav a:hover { color: var(--kips-yellow); background: rgba(255,255,255,0.1); }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #003d7a;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-top: 2px solid var(--kips-yellow);
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-transform: capitalize;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown-content a:hover { background-color: var(--kips-dark); color: var(--kips-yellow); }
+        .nav-item:hover .dropdown-content { display: block; }
+
+        /* --- MODERN SLIDER --- */
+        .slider-container { width: 100%; height: 85vh; position: relative; 
+            overflow: hidden; background: #000; }
+        .slider img { 
+            width: 100%; height: 100%; position: absolute; 
+            opacity: 0; transition: 1.5s ease-in-out; object-fit: cover; 
+            filter: brightness(40%);
+        } 
+        .slider img.active { opacity: 1; }
+
+        .slider-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: white; text-align: center; z-index: 10; width: 85%;
+        }
+        .slider-text h1 { font-size: clamp(2.5rem, 8vw, 5rem);
+             font-weight: 800; margin-bottom: 10px;
+              text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .slider-text p { font-size: 1.5rem;
+             color: var(--kips-yellow);
+              letter-spacing: 3px;
+               font-weight: 300; }
+
+        /* --- NEWS TICKER --- */
+        .news-ticker { background: var(--kips-yellow); color: #000; padding: 10px 0; font-weight: 600; overflow: hidden; }
+        .news-content { display: inline-block; white-space: nowrap; animation: ticker 20s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* --- SECTIONS --- */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--kips-dark); position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; width: 60%; height: 4px; background: var(--kips-yellow);
+         position: absolute; bottom: -15px; left: 20%; border-radius: 10px; }
+
+        /* --- STATS SECTION --- */
+        .stats-bar { background: var(--kips-dark); 
+            color: white; display: flex; justify-content: space-around; padding: 50px 10%; text-align: center; }
+        .stat-item h3 { font-size: 2.5rem; color: var(--kips-yellow); }
+
+        /* --- GRID STYLES --- */
+        .flex-grid { display: grid; grid-template-columns: 
+            repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 20px; }
+        
+        .box { 
+            background: white; padding: 40px 20px; border-radius: 15px; 
+            text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            transition: var(--transition); border-top: 5px solid var(--kips-blue);
+        }
+        .box:hover { 
+         border-top-color: var(--kips-yellow);
+         box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .box i { font-size: 3rem; margin-bottom: 20px; color: var(--kips-blue); }
+
+        .facility-card { position: relative; overflow: hidden; border-radius: 15px; height: 300px; color: white; }
+        .facility-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .facility-card:hover img { transform: scale(1.1); filter: brightness(50%); }
+        .facility-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); }
+
+        .topper-card { background: #fff; padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .topper-card img { width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--kips-yellow); margin-bottom: 15px; }
+
+        .admission-section { background-color: #003d7a; padding: 100px 10%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 50px;}
+        
+        .admission-text-content { flex: 1; color: white; min-width: 300px; }
+        .admission-text-content h2 { font-size: 2.5rem; color: var(--kips-yellow); margin-bottom: 20px; }
+        .admission-text-content p { font-size: 1.1rem; margin-bottom: 20px; }
+        .admission-text-content ul { list-style: none; }
+        .admission-text-content ul li { margin-bottom: 10px; font-size: 1.1rem; }
+        .admission-text-content ul li i { color: var(--kips-yellow); margin-right: 10px; }
+
+        .form-container { flex: 1; max-width: 600px; background: rgba(255,255,255,1); padding: 50px; border-radius: 20px; color: #333; min-width: 300px; }
+        .form-container input, .form-container select { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+        .submit-btn { width: 100%; padding: 18px; background: var(--kips-dark); color: white; border: none; font-weight: 700; cursor: pointer; border-radius: 8px; font-size: 1.1rem; transition: var(--transition); }
+        .submit-btn:hover { background: var(--kips-yellow); color: var(--kips-dark); }
+
+        footer { background: #0b131d; color: #bbb; padding: 80px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 50px; text-align: left; }
+        .footer-col h4 { color: white; margin-bottom: 25px; font-size: 1.2rem; border-left: 4px solid var(--kips-yellow); padding-left: 10px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #bbb; text-decoration: none; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--kips-yellow); padding-left: 5px; }
+        .social-links a { font-size: 1.5rem; color: white; margin-right: 15px; transition: 0.3s; }
+        .social-links a:hover { color: var(--kips-yellow); }
+        .copy { text-align: center; border-top: 1px solid #222; padding-top: 30px; font-size: 0.9rem; }
+
+        #topBtn {
+            position: fixed; bottom: 30px; right: 50px; background: var(--kips-yellow); 
+            width: 100px; height: 50px; border-radius: 100%; border: none; cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 50px; }
+            nav { flex-direction: column; align-items: center; }
+            .nav-item { width: 100%; text-align: center; }
+            .dropdown-content { position: relative; width: 100%; }
+            .stats-bar { flex-direction: column; gap: 5px; }
+            .admission-section { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header>
+        <div class="logo-h1">KIPS<span>COLLEGE</span></div>
+    </header>
+    <br>
+    <div class="news-ticker">
+        <div class="news-content">
+         <marque>   *** Admissions are open for Session 2026! Apply now for Scholarships up to 100% *** Special coaching
+             classes starting from next Monday *** KIPSians secure top positions in Board Exams again! ***</marque>
+        </div>
+    </div>
+    <br>
+    <nav>
+        <a href="#">Home</a>
+        <a href="about us.html">About Us</a>
+        
+        <!-- UPDATED DROPDOWN SECTION -->
+        <div class="nav-item">
+            <a href="Program.html">Programs 
+            <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-content">
+                <a href="specialized deparment.html">Specialized Department</a>
+                <a href="physics.html">Physics Department</a>
+                <a href="chemistry.html">Chemistry Department</a>
+                <a href="biology.html">Biology Department</a>
+                <a href="english.html">English Department</a>
+                <a href="Mathematical.html">Mathematical Department</a>
+                <a href="computer science.html">Computer Science Department</a>
+
+            </div>
+        </div>
+
+        <a href="admission.html">Admission</a>
+        <a href="Contact Us.html">Contact Us</a>
+        <a href="why choose us.html">Why Choose Us</a> 
+    </nav>
+
+    <div class="slider-container"> 
+        <div class="slider">
+            <img src="https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1920" class="active">
+            <img src="pic4.jpg">
+            <img src="https://images.pexels.com/photos/159775/library-la-trobe-study-students-159775.jpeg?auto=compress&cs=tinysrgb&w=1920"> 
+            <img src="https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg?auto=compress&cs=tinysrgb&w=1920">
+            <img src="pic1.jpg">
+        </div>
+        <div class="slider-text">
+            <h1>KIPS COLLEGE</h1>
+            <h2>LEADERS IN PREPARATORY EDUCATION</h2>
+            <br>
+            <a href="#admission" style="background:var(--kips-yellow);
+             color:#000; padding:15px 30px; text-decoration:none;
+              border-radius:50px; font-weight:bold;">Apply Now</a>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item"><h3>60+</h3><p>Campuses</p></div>
+        <div class="stat-item"><h3>100k+</h3><p>Success Stories</p></div>
+        <div class="stat-item"><h3>500+</h3><p>Expert Teachers</p></div>
+        <div class="stat-item"><h3>20+</h3><p>Years Excellence</p></div>
+    </div>
+
+    <section id="about">
+        <div class="section-title"><h2>About KIPS College</h2></div>
+        <div style="max-width: 1000px; margin: auto; text-align: center;
+         background: white; padding: 50px; border-radius: 20px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <p style="font-size: 1.2rem; color: #555;">KIPS has emerged as the most reliable name 
+                in Pakistan's educational landscape. We don't just teach; we groom students for the 
+                competitive world. Our methodology combines traditional wisdom with modern technology
+                 to ensure top positions in board exams and entrance tests.</p>
+        </div>
+    </section>
+
+    <section id="facilities" style="background: #eee;">
+        <div class="section-title"><h2>World Class Facilities</h2></div>
+        <div class="flex-grid">
+            <div class="facility-card">
+                <img src="https://images.pexels.com/photos/256417/pexels-photo-256417.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Library">
+                <div class="facility-overlay"><h3>Digital Library</h3></div>
+            </div>
+            <div class="facility-card">
+                <img src="https://images.pexels.com/photos/3825527/pexels-photo-3825527.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Labs">
+                <div class="facility-overlay"><h3>Modern Science Labs</h3></div>
+            </div>
+            <div class="facility-card">
+                <img src="https://images.pexels.com/photos/267507/pexels-photo-267507.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cafeteria">
+                <div class="facility-overlay"><h3>Hygienic Cafeteria</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs" style="background: #fff;">
+        <div class="section-title"><h2>Our Academic Programs</h2></div>
+        <div class="flex-grid">
+            <div class="box"><i class="fas fa-microscope">
+            </i><h3>F.Sc Pre-Medical</h3><p>Focus on Physics, Chemistry & Biology for future doctors.</p></div>
+            <div class="box"><i class="fas fa-calculator">
+            </i><h3>F.Sc Pre-Engineering</h3><p>Advanced Mathematics and Science for future engineers.</p></div>
+            <div class="box"><i class="fas fa-laptop-code"></i><h3>ICS</h3><p>IT, Computer Science and Mathematics in a digital era.</p></div>
+            <div class="box"><i class="fas fa-chart-line"></i><h3>I.Com</h3><p>Mastering Business, Accounting and Commerce.</p></div>
+        </div>
+    </section>
+
+    <section id="toppers" style="background: #fdfdfd;">
+        <div class="section-title"><h2>Our Position Holders</h2></div>
+        <div class="flex-grid">
+            <div class="topper-card">
+                <img src="mm.jpg" alt="Topper">
+                <h3>Meerab Fatima</h3>
+                <p style="color: var(--kips-blue); font-weight:bold;">1085/1100 Marks</p>
+                <p>1st Position - Lahore Board</p>
+            </div>
+            <div class="topper-card">
+                <img src="ww.jpg">
+                <h3>Sara Khan</h3>
+                <p style="color: var(--kips-blue); font-weight:bold;">1078/1100 Marks</p>
+                <p>2nd Position - Federal Board</p>
+            </div>
+            <div class="topper-card">
+                <img src="bb.jpg" alt="Topper">
+                <h3>Usman Peerzada</h3>
+                <p style="color: var(--kips-blue); font-weight:bold;">1072/1100 Marks</p>
+                <p>3rd Position - Multan Board</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="admission-section" id="admission">
+        <div class="admission-text-content">
+            <h2>Start Your Journey with KIPS</h2>
+            <p>Don't miss the chance to be part of Pakistan's most successful academic network.
+                 We provide the right environment to turn your dreams into reality.</p>
+            <ul>
+                <li><i class="fas fa-check"></i> 100% Merit Scholarships</li>
+                <li><i class="fas fa-check"></i> Digital Learning Portals</li>
+                <li><i class="fas fa-check"></i> Specialized Board Exam Preparation</li>
+            </ul>
+        </div>
+
+        <div class="form-container">
+            <h2 style="text-align:center; margin-bottom: 30px; color: var(--kips-dark);">Apply for Admission 2026</h2>
+            <form id="admissionForm">
+                <input type="text" id="fullName" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="text" id="phone" placeholder="Phone Number (11 digits)" required>
+                <select id="program" required> 
+                    <option value="">Select Program</option>
+                    <option>FSC Pre-Medical</option> 
+                    <option>FSC Pre-Engineering</option> 
+                    <option>ICS</option> 
+                    <option>ICOM</option> 
+                </select>
+                <button type="submit" class="submit-btn">SUBMIT APPLICATION</button>
+            </form>
+            <div id="formFeedback" style="margin-top: 15px; text-align: center; font-weight: 600;"></div>
+        </div>
+    </div>
+    <br>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>KIPS COLLEGE</h4>
+                <p>Knowledge In Pursuing Success. Providing quality education across Pakistan since 2004.</p>
+                <div class="social-links" style="margin-top: 20px;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Latest Results</a></li>
+                    <li><a href="#">Scholarships</a></li>
+                    <li><a href="#">Campus Locator</a></li>
+                    <li><a href="#">Fee Structure</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 30-A, Johar Town, Lahore</li>
+                    <li><i class="fas fa-phone"></i> (042) 111-547-786</li>
+                    <li><i class="fas fa-envelope"></i> info@kips.edu.pk</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copy">
+            <p>&copy; 2026 KIPS Educational Network | Designed for Excellence</p>
+        </div>
+    </footer>
+    <br>
+    <button id="topBtn" onclick="goTop()"><i class="fas fa-arrow-up"
+        >Go to top</i></button>
+
+    <script> 
+        let images = document.querySelectorAll(".slider img"); 
+        let currentImg = 0;
+        setInterval(() => { 
+            if(images.length > 0) {
+                images[currentImg].classList.remove("active"); 
+                currentImg = (currentImg + 1) % images.length; 
+                images[currentImg].classList.add("active"); 
+            }
+        }, 5000); 
+
+        window.onscroll = function() {
+            let btn = document.getElementById("topBtn");
+            if (document.documentElement.scrollTop > 400) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+        function goTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+           
+                // 1. Form ko pakarna
+const myForm = document.getElementById('admissionForm');
+const feedback = document.getElementById('formFeedback');
+
+// 2. Jab button dabaya jaye
+myForm.addEventListener('submit', function(event) {
+    
+    // Page ko refresh hone se rokna
+    event.preventDefault();
+
+    // Boxes se data uthana
+    const name = document.getElementById('fullName').value;
+    const phone = document.getElementById('phone').value;
+
+    // simple Check: Kya phone number 11 hai?
+    if (phone.length < 11 || phone.length > 11) {
+        feedback.style.color = "red";
+        feedback.innerText = "  Phone number 11 digits!";
+    } 
+    else {
+        // Agar sab sahi hai
+        feedback.style.color = "green";
+        feedback.innerText = "Submit Your Form.";
+        
+        // Form khali kar dena
+        myForm.reset();
+    }
+});
+    </script>
+</body>
+</html>

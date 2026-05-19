@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Department | KIPS College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --kips-yellow: #FFD700; 
+            --navy-blue: #001f3f; 
+            --kips-blue: #003d7a;
+            --white: #ffffff;
+            --light-bg: #f4f7f6;
+            --text-gray: #555;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light-bg); color: #333; line-height: 1.6; }
+
+        /* --- HEADER --- */
+        header { 
+            background: var(--navy-blue); 
+            color: white; 
+            padding: 20px 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 4px solid var(--kips-yellow);
+        }
+        .logo-h1 { font-size: 26px; font-weight: 700; }
+        .logo-h1 span { color: var(--kips-yellow); }
+
+        /* --- LITERARY HERO SECTION --- */
+        .dept-hero {
+            background: linear-gradient(rgba(0, 31, 63, 0.8), rgba(0, 31, 63, 0.8)), 
+                        url('https://images.pexels.com/photos/159866/books-library-study-reading-159866.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .dept-hero h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 3.5rem; 
+            margin-bottom: 10px; 
+        }
+        .dept-hero p { font-style: italic; color: var(--kips-yellow); font-size: 1.2rem; }
+
+        .container { max-width: 1200px; margin: auto; padding: 60px 20px; }
+
+        /* --- QUOTE SECTION --- */
+        .quote-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: -100px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--kips-yellow);
+        }
+        .quote-card i { color: var(--navy-blue); font-size: 2rem; margin-bottom: 15px; }
+        .quote-card p { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy-blue); }
+
+        /* --- FEATURES GRID --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .f-box {
+            background: var(--navy-blue);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: 0.4s;
+            text-align: center;
+        }
+        .f-box:hover { background: var(--kips-yellow); color: var(--navy-blue); transform: scale(1.05); }
+        .f-box i { font-size: 3rem; margin-bottom: 20px; }
+
+        /* --- CURRICULUM SECTION --- */
+        .curriculum { background: #fff; padding: 80px 0; border-top: 1px solid #eee; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--navy-blue); font-family: 'Playfair Display', serif; }
+
+        .curr-list { list-style: none; max-width: 800px; margin: auto; }
+        .curr-list li {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .curr-list li i { color: var(--navy-blue); }
+
+        /* --- FOOTER & NAV --- */
+        footer { background: var(--navy-blue); color: #ccc; padding: 30px 0; text-align: center; }
+        
+        .bottom-nav {
+            background: #000b1a;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .btn-bottom {
+            padding: 12px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .home-btn { background: transparent; border: 2px solid white; color: white; }
+        .home-btn:hover { background: white; color: var(--navy-blue); }
+        .top-btn { background: var(--kips-yellow); color: var(--navy-blue); border: 2px solid var(--kips-yellow); }
+        .top-btn:hover { background: transparent; color: var(--kips-yellow); }
+
+        @media (max-width: 768px) {
+            .dept-hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-h1">KIPS<span>ENGLISH</span></div>
+        <div style="font-size: 14px; font-weight: 600;">ARTS & HUMANITIES</div>
+    </header>
+
+    <section class="dept-hero">
+        <h1>Department of English</h1>
+        <p>"To be, or not to be, that is the question."</p>
+    </section>
+
+    <div class="container">
+        <!-- Quote Box -->
+        <div class="quote-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Language is the blood of the soul into which thoughts run and out of which they grow.</p>
+            <span style="display:block; margin-top:10px; font-weight:bold;">— Oliver Wendell Holmes</span>
+        </div>
+
+        <div style="margin-top: 80px; text-align: center;">
+            <h2 style="color: var(--navy-blue); font-size: 2.2rem;">Empowering Communication</h2>
+            <p style="max-width: 800px; margin: 20px auto; color: var(--text-gray);">KIPS College ka English Department talaba ki reading, writing, aur speaking skills ko nikharta hai. Hamara focus sirf grammar par nahi balkay English Literature ki gehrai aur communication confidence par hai.</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="f-box">
+                <i class="fas fa-book-open"></i>
+                <h3>Classic Literature</h3>
+                <p>Shakespeare se lekar modern poets tak ka mukammal mutala.</p>
+            </div>
+            <div class="f-box">
+                <i class="fas fa-headset"></i>
+                <h3>Language Lab</h3>
+                <p>Audio-visual aids ke zariye pronunciation aur accent behtar banana.</p>
+            </div>
+            <div class="f-box">
+                <i class="fas fa-pen-fancy"></i>
+                <h3>Creative Writing</h3>
+                <p>Essays, stories aur poetry likhne ki makhsoos workshops.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Curriculum Section -->
+    <div class="curriculum">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Specialized Courses</h2>
+            </div>
+            <ul class="curr-list">
+                <li><i class="fas fa-check-circle"></i> <strong>Functional English:</strong> Grammar, Tenses aur Vocabulary building.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Literature Appreciation:</strong> Understanding Prose, Poetry aur Drama.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Spoken English:</strong> Public speaking aur Presentation skills.</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Academic Writing:</strong> Board exams mein high scores ke liye writing techniques.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Lengthy Content Section -->
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+            <div>
+                <img src="https://images.pexels.com/photos/301920/pexels-photo-301920.jpeg?auto=compress&cs=tinysrgb&w=600" style="width: 100%; border-radius: 15px;" alt="Library">
+            </div>
+            <div>
+                <h2 style="color: var(--navy-blue);">Why English at KIPS?</h2>
+                <p style="color: var(--text-gray); margin-top: 15px;">Hamara department is baat par yaqeen rakhta hai ke English sirf ek zaban nahi balkay kamyabi ki kunji hai. Hamare expert professors har student par infiradi tawajjo dete hain.</p>
+                <ul style="margin-top: 20px; color: var(--text-gray);">
+                    <li><i class="fas fa-star" style="color: var(--kips-yellow);"></i> Weekly Speech Competitions</li>
+                    <li><i class="fas fa-star" style="color: var(--kips-yellow);"></i> Digital Library Access</li>
+                    <li><i class="fas fa-star" style="color: var(--kips-yellow);"></i> IELTS & TOEFL Foundation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 KIPS College | Excellence in Arts & Language</p>
+    </footer>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <a href="specialized deparment.html" class="btn-bottom home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn-bottom top-btn">
+            <i class="fas fa-arrow-up"></i> Go Top
+        </button>
+    </div>
+
+</body>
+</html>

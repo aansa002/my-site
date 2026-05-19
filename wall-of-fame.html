@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wall of Fame | KIPS College Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kips-blue: #003366; 
+            --kips-dark: #071224;
+            --gold: #ffcc00;
+            --gold-light: #ffdb4d;
+            --glass: rgba(255, 255, 255, 0.1);
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: #f0f2f5; color: #333; }
+
+        /* --- STICKY NAVIGATION --- */
+        header {
+            background: var(--kips-blue);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-box { background: var(--gold); color: var(--kips-blue); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-weight: 900; font-size: 24px; box-shadow: 0 0 15px rgba(255,204,0,0.4); }
+        .nav-home-btn { background: rgba(255,255,255,0.1); color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2); }
+        .nav-home-btn:hover { background: var(--gold); color: var(--kips-blue); }
+
+        /* --- LUXURY HERO SECTION --- */
+        .hero-fame {
+            height: 75vh;
+            background: linear-gradient(rgba(7, 18, 36, 0.8), rgba(7, 18, 36, 0.8)), url('https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+        .hero-fame h1 { font-family: 'Playfair Display', serif; font-size: 5rem; margin-bottom: 10px; line-height: 1.1; }
+        .hero-fame span { color: var(--gold); }
+        .hero-fame p { font-size: 1.3rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+
+        /* --- ACHIEVEMENT TIMELINE --- */
+        .timeline-section { padding: 80px 10%; background: var(--white); text-align: center; }
+        .timeline { display: flex; justify-content: space-between; margin-top: 50px; position: relative; }
+        .timeline::before { content: ''; position: absolute; top: 20px; left: 0; width: 100%; height: 4px; background: #eee; z-index: 1; }
+        .t-item { position: relative; z-index: 2; width: 20%; }
+        .t-dot { width: 45px; height: 45px; background: var(--gold); border-radius: 50%; margin: 0 auto 15px; border: 5px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .t-item h4 { color: var(--kips-blue); font-size: 20px; }
+        .t-item p { font-size: 12px; color: #777; }
+
+        /* --- TOPPER CATEGORIES --- */
+        .wall-section { padding: 100px 8%; }
+        .section-heading { text-align: center; margin-bottom: 70px; }
+        .section-heading h2 { font-size: 42px; color: var(--kips-blue); font-family: 'Playfair Display', serif; }
+        .section-heading .bar { width: 100px; height: 5px; background: var(--gold); margin: 15px auto; border-radius: 10px; }
+
+        .topper-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .topper-card {
+            background: white;
+            border-radius: 30px;
+            padding: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #f0f0f0;
+        }
+        .topper-card:hover { transform: translateY(-20px); box-shadow: 0 40px 80px rgba(0,51,102,0.15); border-color: var(--gold); }
+
+        .topper-img-box {
+            width: 100%;
+            height: 380px;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+        .topper-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .medal-icon { position: absolute; top: 20px; left: 20px; background: var(--gold); color: black; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 10; }
+
+        .topper-info { padding: 30px 20px; text-align: center; }
+        .topper-info h3 { font-size: 26px; color: var(--kips-blue); margin-bottom: 5px; }
+        .topper-info .position { color: var(--gold-light); font-weight: 700; background: var(--kips-blue); display: inline-block; padding: 5px 20px; border-radius: 50px; font-size: 13px; margin-bottom: 15px; }
+        
+        .stats-row { display: flex; justify-content: space-around; background: #f8f9fa; border-radius: 15px; padding: 15px; }
+        .stat-unit b { display: block; font-size: 20px; color: var(--kips-blue); }
+        .stat-unit span { font-size: 11px; color: #888; text-transform: uppercase; }
+
+        /* --- PRINCIPAL'S MESSAGE --- */
+        .message-box { background: var(--kips-blue); color: white; padding: 80px 12%; margin: 80px 0; display: flex; align-items: center; gap: 60px; border-radius: 0 100px 100px 0; width: 95%; }
+        .p-img { width: 250px; height: 250px; border-radius: 50%; border: 10px solid var(--gold); flex-shrink: 0; }
+        .p-text h2 { color: var(--gold); font-size: 30px; margin-bottom: 20px; }
+        .p-text p { font-style: italic; font-size: 18px; line-height: 1.8; opacity: 0.9; }
+
+        /* --- STICKY GO TO TOP --- */
+        .go-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--gold);
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: 0.4s;
+            border: 2px solid white;
+        }
+        .go-to-top:hover { transform: scale(1.1); background: var(--white); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--kips-dark); color: white; padding: 100px 10% 40px; text-align: center; border-top: 8px solid var(--gold); }
+        .footer-logo h2 { font-size: 35px; color: var(--gold); font-family: 'Playfair Display', serif; }
+        .social-btns { display: flex; justify-content: center; gap: 20px; margin: 30px 0; }
+        .social-btns a { color: white; font-size: 24px; transition: 0.3s; }
+        .social-btns a:hover { color: var(--gold); transform: rotate(360deg); }
+        
+        .footer-home-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: #000; padding: 15px 45px; border-radius: 50px; text-decoration: none; font-weight: 800; text-transform: uppercase; margin-top: 20px; transition: 0.4s; }
+        .footer-home-btn:hover { background: white; box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+
+    </style>
+</head>
+<body id="top">
+
+    <a href="#top" class="go-to-top">
+        <span>Go to Top</span>
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="logo-box">K</div>
+            <span style="color: var(--gold);
+             font-size: 26px; font-weight: 800;
+              letter-spacing: 1px;">KIPS COLLEGE</span><br><br>
+        </a>
+    
+    </header>
+<br><br>
+    <section class="hero-fame">
+        <p>The Legacy of Success</p>
+        <h1>Hall of <span>Pride</span></h1>
+        <div style="width: 150px; height: 3px; background: var(--gold); margin-top: 20px;"></div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="section-heading">
+            <h2>Our Journey of Excellence</h2>
+            <div class="bar"></div>
+        </div>
+        <div class="timeline">
+            <div class="t-item"><div class="t-dot"></div><h4>2022</h4><p>120+ Board Positions</p></div>
+            <div class="t-item"><div class="t-dot" style="background:#fff; border-color:var(--gold)"></div><h4>2023</h4><p>MDCAT Highest Merit</p></div>
+            <div class="t-item"><div class="t-dot"></div><h4>2024</h4><p>National Record Marks</p></div>
+            <div class="t-item"><div class="t-dot" style="background:#fff; border-color:var(--gold)"></div><h4>2025</h4><p>400+ Positions Secured</p></div>
+            <div class="t-item"><div class="t-dot"></div><h4>2026</h4><p>Next Hero is You!</p></div>
+        </div>
+    </section>
+
+    <main class="wall-section">
+        <div class="section-heading">
+            <h2>Current National Toppers</h2>
+            <p>Representing the Elite Performance of KIPSians across Pakistan</p>
+        </div>
+
+        <div class="topper-grid">
+            
+            <div class="topper-card">
+                <div class="medal-icon"><i class="fas fa-medal"></i></div>
+                <div class="topper-img-box">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt="Student">
+                </div>
+                <div class="topper-info">
+                    <span class="position">1ST POSITION - PRE-MEDICAL</span>
+                    <h3>Arslan Mehmood</h3>
+                    <p style="margin-bottom: 20px; font-weight: 500;">BISE Lahore (2025)</p>
+                    <div class="stats-row">
+                        <div class="stat-unit"><b>1098</b><span>Marks</span></div>
+                        <div class="stat-unit"><b>198</b><span>MDCAT Score</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topper-card">
+                <div class="medal-icon"><i class="fas fa-award"></i></div>
+                <div class="topper-img-box">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80" alt="Student">
+                </div>
+                <div class="topper-info">
+                    <span class="position">1ST POSITION - PRE-ENGINEERING</span>
+                    <h3>Mahnoor Fatima</h3>
+                    <p style="margin-bottom: 20px; font-weight: 500;">BISE Islamabad (2025)</p>
+                    <div class="stats-row">
+                        <div class="stat-unit"><b>1095</b><span>Marks</span></div>
+                        <div class="stat-unit"><b>392</b><span>ECAT Score</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topper-card">
+                <div class="medal-icon"><i class="fas fa-trophy"></i></div>
+                <div class="topper-img-box">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Student">
+                </div>
+                <div class="topper-info">
+                    <span class="position">1ST POSITION - ICS</span>
+                    <h3>Hassan Rizwan</h3>
+                    <p style="margin-bottom: 20px; font-weight: 500;">BISE Multan (2025)</p>
+                    <div class="stats-row">
+                        <div class="stat-unit"><b>1092</b><span>Marks</span></div>
+                        <div class="stat-unit"><b>SAT</b><span>Selected</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="message-box">
+        <img src="ss.jpg" class="p-img" alt="Principal">
+        <div class="p-text">
+            <h2>Principal's Convocation Message</h2>
+            <p>"At KIPS, we don't just produce results; we nurture the future architects of Pakistan. The Wall of Fame is not just about marks, it's about the relentless pursuit of excellence that defines every student who enters our gates."</p>
+            <h4 style="margin-top: 20px; color: var(--gold);">Prof. Mubasher Ali</h4>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <h2>KIPS COLLEGE</h2>
+            <p style="opacity: 0.6; margin-top: 10px;">The Home of Quality Education & Record Breaking Results.</p>
+        </div>
+        
+        <div class="social-btns">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <a href="Preparation.html" class="footer-home-btn">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+<br>
+        <h2 style="margin-top: 50px; font-size: 13px; color: #444; border-top: 1px solid #1a2a44; padding-top: 20px;">
+            &copy; 2026 KIPS Educational Network. All Rights Reserved. Designed for Excellence.
+        </h2>
+    </footer>
+
+</body>
+</html>

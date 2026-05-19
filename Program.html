@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Programs | KIPS College</title>
+
+<style>
+:root {
+    --primary: #0b3d91;
+    --secondary: #1e66ff;
+    --accent: #fbc531; /* Golden Yellow */
+    --white: #ffffff;
+    --special: #e84118; /* Department Button Color */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f7f6;
+  scroll-behavior: smooth;
+  color: #333;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(rgba(11, 61, 145, 0.8), rgba(30, 102, 255, 0.8)), url('https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1260') no-repeat center/cover;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* NAV */
+nav {
+  background: var(--primary);
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px 15px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+/* SPECIAL BUTTON IN NAV */
+.nav-special {
+    background: var(--special) !important;
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(232, 65, 24, 0.6); }
+    100% { transform: scale(1); }
+}
+
+/* QUICK LINKS */
+.quick-links {
+  text-align: center;
+  padding: 30px 0;
+  background: white;
+}
+
+.quick-links a {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 25px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(11, 61, 145, 0.2);
+  transition: 0.3s;
+}
+
+/* SPECIAL QUICK LINK */
+.dept-link {
+    background: linear-gradient(45deg, #2f3640, #718093) !important;
+    font-weight: bold;
+    border: 2px solid var(--accent);
+}
+
+.quick-links a:hover {
+  transform: scale(1.1);
+  background: var(--secondary);
+}
+
+/* CONTAINER */
+.container {
+  width: 85%;
+  margin: auto;
+  padding: 40px 0;
+}
+
+/* PROGRAM CARD */
+.program {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: white;
+  margin-bottom: 40px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: 0.4s;
+  border-left: 8px solid var(--primary);
+}
+
+.program:hover {
+  transform: translateX(10px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.program img {
+  width: 350px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.content h2 {
+  color: var(--primary);
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.content p {
+  line-height: 1.8;
+  color: #555;
+}
+
+/* COMPARISON TABLE SECTION */
+.table-section {
+    background: #fff;
+    padding: 50px 20px;
+    border-radius: 20px;
+    margin: 40px 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th { background: var(--primary); color: white; }
+
+/* STYLISH HOME BUTTON */
+.home-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 25px;
+    background: linear-gradient(45deg, #fbc531, #f39c12);
+    color: #000;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(251, 197, 49, 0.4);
+    z-index: 999;
+    transition: 0.3s;
+    border: 2px solid white;
+}
+
+.home-btn:hover {
+    transform: scale(1.1) rotate(-3deg);
+    background: #000;
+    color: #fbc531;
+}
+
+/* TOP BUTTON */
+#topBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 25px;
+  background: var(--primary);
+  color: white;
+  background-color: #f39c12;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+}
+
+/* FOOTER */
+footer {
+  background: var(--primary);
+  color: white;
+  margin-top: 60px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  padding: 50px 10%;
+  flex-wrap: wrap;
+}
+
+.footer-box { width: 300px; margin-bottom: 20px; }
+.footer-box h3 { color: var(--accent); border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+
+.footer-bottom {
+  text-align: center;
+  background: #082c6c;
+  padding: 15px;
+  font-size: 14px;
+}
+
+@media(max-width:900px){
+  .program { flex-direction: column; text-align: center; }
+  .program img { width: 100%; }
+  .container { width: 95%; }
+}
+</style>
+</head>
+
+<body>
+
+
+<header id="top">
+  <h1 style="font-size: 45px; margin: 0;">KIPS Academic Programs</h1>
+  <p style="font-size: 20px; color: var(--accent);">Your Gateway to Premier Professional Institutions</p>
+</header>
+
+<nav>
+  <a href="medical.html">Medical</a>
+  <a href="pre-engineering.html">Pre-Engineering</a>
+  <a href="mdcat.html">MDCAT</a>
+
+</nav>
+
+<div class="quick-links">
+  <a href="#fsc-medical">🧬 Medical Info</a>
+  <a href="#fsc-engineering">⚙️ Engineering Info</a>
+  <a href="#mdcat">🩺 MDCAT Details</a>
+  <a href="#comparison">📊 Compare Programs</a>
+  <br><br>
+  <a href="specialized deparment.html" class="dept-link">🏢 Specialized Department</a>
+</div>
+
+<div class="container">
+
+  <div class="program" id="fsc-medical">
+    <img src="pic10.jpg" alt="Medical">
+    <div class="content">
+      <h2>FSc Pre-Medical</h2>
+      <p>
+        FSc Pre-Medical is the foundation for future Doctors. This two-year intensive program covers Biology, Chemistry, and Physics in depth. At KIPS, we don't just teach the syllabus; we build concepts that help students clear entrance tests like MDCAT.
+      </p>
+    </div>
+  </div>
+
+  <div class="program" id="fsc-engineering">
+    <img src="pic12.jpg" alt="Engineering">
+    <div class="content">
+      <h2>FSc Pre-Engineering</h2>
+      <p>
+        Designed for future innovators, the FSc Pre-Engineering program focuses on Mathematics, Physics, and Chemistry. It opens doors to Top Engineering Universities like UET, GIKI, and NUST.
+      </p>
+    </div>
+  </div>
+
+  <!-- TABLE SECTION -->
+  <div class="table-section" id="comparison">
+      <h2 style="text-align: center; color: var(--primary);">Program Comparison</h2>
+      <table>
+          <thead>
+              <tr>
+                  <th>Feature</th>
+                  <th>Pre-Medical</th>
+                  <th>Pre-Engineering</th>
+                  <th>MDCAT</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Main Subject</td>
+                  <td>Biology</td>
+                  <td>Mathematics</td>
+                  <td>Physics/Bio/Chem</td>
+              </tr>
+              <tr>
+                  <td>Career Goal</td>
+                  <td>Doctor / Healthcare</td>
+                  <td>Engineer / Tech</td>
+                  <td>Medical Admission</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+
+  <div class="program" id="mdcat">
+    <img src="pic13.jpg" alt="MDCAT">
+    <div class="content">
+      <h2>MDCAT Preparation</h2>
+      <p>
+        The MDCAT is the final hurdle for medical aspirants. KIPS is the pioneer in Entry Test preparation in Pakistan. Our session includes thousands of MCQs and regular mock tests.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<button id="topBtn" onclick="goTop()">↑Top</button>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-box">
+      <h3>About KIPS</h3>
+      <p>KIPS is Pakistan's premier educational network, providing quality coaching for over two decades.</p>
+    </div>
+    <div class="footer-box">
+      <h3>Quick Contact</h3>
+      <p>📍 Head Office: Johar Town, Lahore</p>
+      <p>📞 Helpline: 0800-00-547</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 KIPS College | Built for Student Success</p>
+  </div>
+</footer>
+
+<script>
+window.onscroll = function(){
+  let btn = document.getElementById("topBtn");
+  if(document.documentElement.scrollTop > 300){
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+};
+
+function goTop(){
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+
+<a href="index.html" class="home-btn">🏠 Home Page</a>
+
+</body>
+</html>
